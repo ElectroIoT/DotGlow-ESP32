@@ -1,6 +1,6 @@
 """Concept drawings for the DotGlow speaker case (to scale, mm).
 
-    python make_concepts.py        writes concept-a/b/c.svg and stack-and-latch.svg next to this file
+    python make_concepts.py        writes concept-a/b/c/d.svg and stack-and-latch.svg next to this file
 
 Sizes come from photos of the real stack (see NOTES.md). Speaker size is an estimate until measured.
 """
@@ -290,14 +290,22 @@ def concept_a():
 
 # ---- concept B: retro radio, speaker faces you ------------------------------------------
 
-def concept_b():
-    feet, spk_zone, D = 3, 53, BAR_D
+B_TEXT = ('B', 'Retro Radio', 'Display on top, round speaker below it facing you behind a slotted grille.',
+          ['Loudest and clearest: alarms|come straight at you', 'Simplest print: flat front,|no supports',
+           'Room inside for wires, a sensor|or a battery later', 'Sealed speaker chamber is easy'],
+          ['Tallest: more than twice the|display height', 'Looks like a radio more than|a slim clock', 'Uses the most filament'])
+D_TEXT = ('D', 'Budget Radio', 'Design B made cheaper: your speaker, two printed parts, no screws, no acrylic.',
+          ['Uses your speaker: nothing|new to buy', 'Two prints: shell and slide-in|back, no supports, no screws',
+           'Front skin printed in one with|the shell: no acrylic to cut', 'About 120 g of PETG (rough|estimate, about Rs 110)'],
+          ['The printed skin dims the LEDs:|print a small test strip first', 'Skin shows faint print lines',
+           'Same height as a small radio'])
+
+
+def concept_b(name='b', text=B_TEXT, D=BAR_D, spk_zone=53):
+    feet = 3
     H = feet + spk_zone + BAR_H
-    s = sheet('B', 'Retro Radio', 'Display on top, round speaker below it facing you behind a slotted grille.',
-              f'{CASE_W} x {H} x {D}', [
-                  'Loudest and clearest: alarms|come straight at you', 'Simplest print: flat front,|no supports',
-                  'Room inside for wires, a sensor|or a battery later', 'Sealed speaker chamber is easy'],
-              ['Tallest: more than twice the|display height', 'Looks like a radio more than|a slim clock', 'Uses the most filament'])
+    letter, title, tagline, good, bad = text
+    s = sheet(letter, title, tagline, f'{CASE_W} x {H} x {D}', good, bad)
     prof = [(0, feet), (0, H - 6), (6, H), (D, H), (D, feet)]
     Q = iso(200, 540, 3.9)
     for x, z in ((8, D - 8), (122, D - 8), (8, 4), (122, 4)):
@@ -346,7 +354,7 @@ def concept_b():
     section(s, 1170, 552, k2, prof, inside)
     s.dim(1170, 552, 1170 + D * k2, 552, f'{D}', 12)
     s.dim(1170, 552 - H * k2, 1170, 552, f'{H}', -20)
-    s.save(HERE / 'concept-b.svg')
+    s.save(HERE / f'concept-{name}.svg')
 
 
 # ---- concept C: floating bar on a round speaker pod -------------------------------------
@@ -485,4 +493,5 @@ if __name__ == '__main__':
     concept_a()
     concept_b()
     concept_c()
+    concept_b('d', D_TEXT, D=42, spk_zone=51)
     stack_and_latch()

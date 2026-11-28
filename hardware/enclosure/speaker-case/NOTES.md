@@ -8,6 +8,7 @@ latches that hold the display. Status: **concepts drawn, waiting for the choice*
 | A Slim Block | [concept-a.svg](concept-a.svg) | 140 x 68 x 54 | lies flat in the base, fires down |
 | B Retro Radio | [concept-b.svg](concept-b.svg) | 140 x 96 x 46 | stands below the display, fires forward |
 | C Floating Pod | [concept-c.svg](concept-c.svg) | 140 x 73 x 58 | round pod under a floating bar, 360° slots |
+| **D Budget Radio (suggested)** | [concept-d.svg](concept-d.svg) | 140 x 94 x 42 | as B, with the present speaker |
 
 Measurements and latch: [stack-and-latch.svg](stack-and-latch.svg). Regenerate with `python make_concepts.py`.
 
@@ -47,6 +48,23 @@ Seen from the front, with the V1 board behind the display as photographed:
 - **Antenna** at the left end (about 15 mm). No metal, screws, steel weight or speaker magnet near it.
 - The board's mounting holes are 22.5 mm apart, not 20 (fixed in Rev2). The case must **not** rely on them:
   it holds the display PCB, and the DotGlow board rides on its spacers and header.
+
+## Low-cost choice
+
+Rough filament estimates (PETG at an assumed Rs 900 per kg; the slicer will give the real figure):
+
+| Case | Filament | Cost |
+|---|---|---|
+| A Slim Block | about 105 g | about Rs 95 |
+| B Retro Radio | about 130 g | about Rs 115 |
+| D Budget Radio | about 120 g | about Rs 110 |
+| A case sized for a small speaker | about 85 g | about Rs 75, plus a new speaker |
+
+A smaller speaker saves only about Rs 30 of plastic, costs money itself and is quieter: **keep the present speaker**.
+
+Ways D saves money: front skin of about 0.6 mm printed with the shell instead of smoked acrylic (test a strip
+first; window film is the fallback), slide-in back instead of screws, speaker ring and latches printed in the shell,
+front-down printing without supports, 0.2 mm layers, 3 walls, 10 % infill.
 
 ## Plan
 
