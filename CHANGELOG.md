@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1
+
+### Fixed
+- Bluetooth replies longer than 512 bytes were lost, so the app could not load the settings of a 0.4.0 clock
+  (and of older clocks with long messages or many special days).
+- The web API answers `stopwatch`, `timer`, `alarm`, `alarm/set`, `alarm/del` and `sound`.
+
 ## 0.4.0 (2026-11-26)
 - Speaker support (MAX98357A I2S amplifier; DotGlow V1 board: GPIO 5 / 6 / 7 / 15): 10 synthesised sounds, volume.
 - Alarms: up to 6, weekdays or once, own sound each, snooze, gets louder, `alarm/set`, `alarm/del`, `alarm` ops.

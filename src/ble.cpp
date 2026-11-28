@@ -152,6 +152,9 @@ static void send(const String& line) {
     String msg = line + "\n";
     size_t chunk = server->getPeerMTU(connHandle);
     chunk = chunk > 3 ? chunk - 3 : 20;   // ATT header
+    // A value may hold 512 bytes at most; with a 517 byte MTU the packet would allow 514, and
+    // the library then refuses it: every longer reply (like "config") would be lost.
+    if (chunk > BLE_ATT_ATTR_MAX_LEN) chunk = BLE_ATT_ATTR_MAX_LEN;
     for (size_t i = 0; i < msg.length(); i += chunk) {
         String part = msg.substring(i, i + chunk);
         txChar->setValue((const uint8_t*)part.c_str(), part.length());

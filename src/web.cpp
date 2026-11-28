@@ -191,7 +191,8 @@ void webBegin() {
     for (const char* uri : {"/api/set", "/api/wifi", "/api/message", "/api/event/add", "/api/event/del",
                             "/api/event/show", "/api/password", "/api/show", "/api/digits", "/api/modules",
                             "/api/anim", "/api/sync", "/api/ota/check", "/api/ota/install", "/api/restart",
-                            "/api/factory"})
+                            "/api/factory", "/api/stopwatch", "/api/timer", "/api/alarm", "/api/alarm/set",
+                            "/api/alarm/del", "/api/sound"})
         api(uri, HTTP_POST);
 
     server.onNotFound(handleNotFound);
