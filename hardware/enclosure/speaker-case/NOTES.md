@@ -49,6 +49,21 @@ Seen from the front, with the V1 board behind the display as photographed:
 - The board's mounting holes are 22.5 mm apart, not 20 (fixed in Rev2). The case must **not** rely on them:
   it holds the display PCB, and the DotGlow board rides on its spacers and header.
 
+## Part placement (design D)
+
+Drawing: [layout-d.svg](layout-d.svg) (`python make_layout.py`).
+
+| Part | Place in the case | Board socket (pins) |
+|---|---|---|
+| Push switch (momentary): stopwatch, snooze, stop | top, right, towards the back | U4 (1 GND, 2 IO4) |
+| Light sensor, 5 mm LDR | front, lower right | U3 (1 3V3, 2 IO1) |
+| DHT11 | own pocket at the lower right, air slots in the side | U6 (1 GND, 2 DATA, 3 3V3) |
+| DC jack, 5 V only (DC-005) | back, lower left | U10 (1 GND, 2 +5V) |
+| Speaker | closed chamber, centre | U5 (1 SP+, 2 SP-) |
+
+Open: the real switch (photo and size), the DHT11 type (bare 4-pin sensor or 3-pin module). The firmware does not
+read a DHT sensor yet.
+
 ## Low-cost choice
 
 Rough filament estimates (PETG at an assumed Rs 900 per kg; the slicer will give the real figure):
