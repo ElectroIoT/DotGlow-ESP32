@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.1
+## 0.4.1 (2026-11-28)
 
 ### Fixed
 - Bluetooth replies longer than 512 bytes were lost, so the app could not load the settings of a 0.4.0 clock
