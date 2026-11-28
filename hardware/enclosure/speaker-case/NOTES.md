@@ -1,7 +1,9 @@
 # DotGlow speaker case: photo notes and plan
 
-A new case for the **4-module display + DotGlow V1 board stacked behind it + a round speaker below**, with snap
-latches that hold the display. Status: **concepts drawn, waiting for the choice** (no 3D model yet).
+A new case for the **4-module display + DotGlow V1 board stacked behind it + a round speaker**. These are the
+working notes. Status: **three designs modelled** (pine radio, printed radio, slim with the speaker facing down),
+see [README.md](README.md). The model dropped the snap latches of the concepts for a drop-in pocket held by posts
+on the back panel. The tables below are the starting point: the drawings and the 140 mm sizes are the concept stage.
 
 | Concept | Drawing | Size W x H x D (mm) | Speaker |
 |---|---|---|---|
@@ -10,7 +12,7 @@ latches that hold the display. Status: **concepts drawn, waiting for the choice*
 | C Floating Pod | [concept-c.svg](concept-c.svg) | 140 x 73 x 58 | round pod under a floating bar, 360° slots |
 | **D Budget Radio (suggested)** | [concept-d.svg](concept-d.svg) | 140 x 94 x 42 | as B, with the present speaker |
 
-Measurements and latch: [stack-and-latch.svg](stack-and-latch.svg). Regenerate with `python make_concepts.py`.
+Measurements: [stack-and-latch.svg](stack-and-latch.svg) (its latch is not used any more). Regenerate with `python make_concepts.py`.
 
 ## What the photos show
 
@@ -49,73 +51,31 @@ Seen from the front, with the V1 board behind the display as photographed:
 - The board's mounting holes are 22.5 mm apart, not 20 (fixed in Rev2). The case must **not** rely on them:
   it holds the display PCB, and the DotGlow board rides on its spacers and header.
 
-## Part placement (design D)
+## Part placement
 
-Drawing: [layout-d.svg](layout-d.svg) (`python make_layout.py`).
+Concept drawing: [layout-d.svg](layout-d.svg) (`python make_layout.py`). The model keeps these places.
 
 | Part | Place in the case | Board socket (pins) |
 |---|---|---|
 | Push switch (momentary): stopwatch, snooze, stop | top, right, towards the back | U4 (1 GND, 2 IO4) |
 | Light sensor, 5 mm LDR | front, lower right | U3 (1 3V3, 2 IO1) |
-| DHT11 | own pocket at the lower right, air slots in the side | U6 (1 GND, 2 DATA, 3 3V3) |
+| DHT11 | own pocket on the back panel, right, air slots | U6 (1 GND, 2 DATA, 3 3V3) |
 | DC jack, 5 V only (DC-005) | back, lower left | U10 (1 GND, 2 +5V) |
-| Speaker | closed chamber, centre | U5 (1 SP+, 2 SP-) |
+| Speaker | closed chamber (front or down firing) | U5 (1 SP+, 2 SP-) |
 
-Open: the real switch (photo and size), the DHT11 type (bare 4-pin sensor or 3-pin module). The firmware does not
-read a DHT sensor yet.
+Open: the real switch (photo and size), the speaker size, the DHT11 type (bare 4-pin sensor or 3-pin module). The
+firmware does not read a DHT sensor yet.
 
-## Case W: pine frame + printed parts (design B / D in wood)
+## Model decisions
 
-Drawing: [concept-wood.svg](concept-wood.svg) (`python make_wood.py`). Planks: pine 300 x 40 x 6 mm (set of 10).
+- Display fit: free space of 1, 1.5 or 2 mm beside the display, chosen with the printed gauge. It stands on a shelf;
+  above it there is twice that, at most 3 mm (the upper screw bars).
+- No latches (printed upright they break) and no screws on the display: foam tipped posts on the back panel.
+- The posts press at (28, 10), (41, 16) and on the ESP32 module at (102, 20), in the V1 board's component view
+  (mm from the top left corner), checked against the V1 PCB drawing.
+- Frame sizes do not change with the clearance. Pine cuts: 146 mm x 2 and 90 mm x 2 (earlier notes said 142 and 84,
+  then 87: those are obsolete).
+- No back screw at the top left corner, next to the antenna.
 
-| Cut (straight cuts only) | Size | From |
-|---|---|---|
-| Top and bottom | 142 x 40 x 6 (2 pieces) | plank 1 |
-| Left and right side | 84 x 40 x 6 (2 pieces) | plank 2 |
-
-- Outer 142 x 99 x 42 mm (3 mm feet; 40 wood + 2 back panel), inside 130 x 84. A 140 mm top would leave 128 mm
-  inside, exactly the board length.
-- Printed: black front face (window, speaker slots and chamber, latches, light sensor), back panel (DC jack, DHT11
-  vents), 4 corner brackets (16 x 16 x 3, 12 deep). About 90 g of PETG (rough estimate).
-- One 12 mm hole in the top for the switch, 34 mm from the right end, 30 mm from the front (waits for the switch).
-- Glue the top-left bracket: screws there would sit beside the ESP32 antenna.
-- Measure the planks first: craft planks can differ by about 0.5 mm; the model takes the real width and thickness.
-
-## Low-cost choice
-
-Rough filament estimates (PETG at an assumed Rs 900 per kg; the slicer will give the real figure):
-
-| Case | Filament | Cost |
-|---|---|---|
-| A Slim Block | about 105 g | about Rs 95 |
-| B Retro Radio | about 130 g | about Rs 115 |
-| D Budget Radio | about 120 g | about Rs 110 |
-| A case sized for a small speaker | about 85 g | about Rs 75, plus a new speaker |
-
-A smaller speaker saves only about Rs 30 of plastic, costs money itself and is quieter: **keep the present speaker**.
-
-Ways D saves money: front skin of about 0.6 mm printed with the shell instead of smoked acrylic (test a strip
-first; window film is the fallback), slide-in back instead of screws, speaker ring and latches printed in the shell,
-front-down printing without supports, 0.2 mm layers, 3 walls, 10 % infill.
-
-## Plan
-
-1. **Choose** a concept and send the speaker sizes (diameter, depth, rim or mounting holes).
-2. Model in **OpenSCAD** (parametric, like `../dotglow_case.scad`): shell, back plate, speaker holder, button cap.
-3. **Test-fit print** first: a 20 mm slice with the latches and a speaker ring.
-4. Render the finished design in **Blender** for pictures.
-5. Print: PETG, 0.2 mm, 3 walls; smoked acrylic 134 x 37 x 2 in front.
-
-### Features planned for every concept
-
-- Four snap latches for the display (2 top, 2 bottom, at 32 and 96 mm), removable with a small screwdriver.
-- Smoked acrylic window; light sensor hole on the front.
-- Snooze / stopwatch button on top (12x12 switch to U4).
-- Power at the back: a DC jack wired to the 5 V socket (pin 1 = ground, pin 2 = +5 V), or a USB-C extension.
-- Closed speaker chamber with a small wire hole, separated from the electronics.
-- Back plate with vent slots, screwed or snap fit.
-
-### Before printing
-
-- Replace the long screws with **12 mm M3 spacers** and short screws.
-- Check that no chip or part sits at the display PCB edge where the latches grip.
+Estimates of the filament for the finished designs are in [stl/PARTS.md](stl/PARTS.md). Keeping the present speaker
+remains the cheapest choice: a smaller one saves little plastic, costs money and is quieter.

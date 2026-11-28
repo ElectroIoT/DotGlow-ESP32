@@ -1,5 +1,8 @@
 # DotGlow case "Lean" (3D print)
 
+**With a speaker (DotGlow V1 board):** three more designs, in pine or all printed, are in
+[speaker-case](speaker-case/README.md).
+
 <p align="center"><img src="images/case-front.png" alt="DotGlow case on a desk, the display showing 12:45" width="760"></p>
 
 A desk case for a **MAX7219 4-in-1 (8x32)** display and **your choice of board**: ESP32-S3, ESP32 DevKit (30 or 38
