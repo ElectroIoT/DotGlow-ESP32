@@ -64,6 +64,23 @@ Drawing: [layout-d.svg](layout-d.svg) (`python make_layout.py`).
 Open: the real switch (photo and size), the DHT11 type (bare 4-pin sensor or 3-pin module). The firmware does not
 read a DHT sensor yet.
 
+## Case W: pine frame + printed parts (design B / D in wood)
+
+Drawing: [concept-wood.svg](concept-wood.svg) (`python make_wood.py`). Planks: pine 300 x 40 x 6 mm (set of 10).
+
+| Cut (straight cuts only) | Size | From |
+|---|---|---|
+| Top and bottom | 142 x 40 x 6 (2 pieces) | plank 1 |
+| Left and right side | 84 x 40 x 6 (2 pieces) | plank 2 |
+
+- Outer 142 x 99 x 42 mm (3 mm feet; 40 wood + 2 back panel), inside 130 x 84. A 140 mm top would leave 128 mm
+  inside, exactly the board length.
+- Printed: black front face (window, speaker slots and chamber, latches, light sensor), back panel (DC jack, DHT11
+  vents), 4 corner brackets (16 x 16 x 3, 12 deep). About 90 g of PETG (rough estimate).
+- One 12 mm hole in the top for the switch, 34 mm from the right end, 30 mm from the front (waits for the switch).
+- Glue the top-left bracket: screws there would sit beside the ESP32 antenna.
+- Measure the planks first: craft planks can differ by about 0.5 mm; the model takes the real width and thickness.
+
 ## Low-cost choice
 
 Rough filament estimates (PETG at an assumed Rs 900 per kg; the slicer will give the real figure):
