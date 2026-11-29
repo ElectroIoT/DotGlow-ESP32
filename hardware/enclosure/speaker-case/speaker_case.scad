@@ -32,12 +32,17 @@ switch_h     = 12.5; // underside of the switch body to the top of its cap
 switch_proud = 1.5;  // how far the cap stands above the case
 
 /* [Display and board] */
-disp_w = 128; disp_h = 32; matrix_t = 8; pcb_h = 31.1; pcb_t = 1.6; board_gap = 12;
+disp_w = 128; disp_h = 32; matrix_t = 8; pcb_h = 31.1; pcb_t = 1.6;
+stack      = 26;     // LED front to the back of the DotGlow board (read from photos as 25.5 to 26: measure!)
+plug_reach = 38;     // LED front to the back of the plugs and wires
 
 /* [Case] */
 in_w       = 134;    // inside width (128 mm boards + 3 mm each side)
 face_t     = 2.0;
-skin       = 0.6;    // printed skin in front of the LEDs; 0 = open window (use smoked acrylic or film)
+window     = "skin"; // skin = thin printed front over the LEDs; acrylic = open window under a smoked acrylic strip
+skin       = 0.6;    // thickness of the printed skin
+acr_t      = 2;      // acrylic strip thickness (any, it sits on top of the face)
+acr_below  = 2.5;    // how far the strip reaches below the display
 back_t     = 2.0;
 print_wall = 2.4;    // wall of the printed frame
 print_r    = 4;      // corner radius of the printed case
@@ -68,10 +73,13 @@ x_in   = wt;
 z_in   = wt;
 disp_x = x_in + (in_w - disp_w) / 2;
 disp_z = z_in + bay + shelf_t;      // the display rests on the shelf
-y_matrix = skin;
+acrylic  = window == "acrylic";
+y_matrix = acrylic ? 0 : skin;      // with acrylic the display touches the strip
+y_solder = y_matrix + stack;        // component side of the DotGlow board (faces the back)
 y_dpcb   = y_matrix + matrix_t;
-y_board  = y_dpcb + pcb_t + board_gap;
-y_solder = y_board + pcb_t;         // component side of the DotGlow board (faces the back)
+y_board  = y_solder - pcb_t;
+y_post   = skin + stack + post_gap; // one back panel for both windows
+acr_z    = [disp_z - acr_below, z_in + in_h - tol];
 pcb_z    = disp_z + (disp_h - pcb_h) / 2;
 spk_x  = out_w / 2;
 spk_z  = z_in + bay / 2;                 // front speaker: height of its centre
@@ -106,6 +114,7 @@ if (part == "info") {
     echo(str("Outside ", out_w, " x ", out_h, " x ", depth + back_t, " mm (without feet)"));
     if (design == "pine")
         echo(str("Cut: top and bottom ", out_w, " mm (2 pieces), sides ", in_h, " mm (2 pieces), ", plank_w, " x ", plank_t));
+    echo(str("Acrylic strip ", in_w - 2 * tol, " x ", acr_z[1] - acr_z[0], " mm"));
     echo(str("Switch hole ", switch_cap + 0.4, " mm: ", out_w - sw_x, " mm from the right end, ", sw_y, " mm from the front"));
 }
 
@@ -169,8 +178,8 @@ module face() {
                 ycyl(ldr_x, face_t - 0.5, face_t + 5, ldr_z, 5.3);
             }
         }
-        // window: only a thin skin in front of the LEDs
-        box(disp_x - c, disp_x + disp_w + c, skin > 0 ? skin : -1, face_t + 0.001, disp_z, disp_z + disp_h + play_top);
+        // window: a thin skin in front of the LEDs, or open for the acrylic strip
+        box(disp_x - c, disp_x + disp_w + c, acrylic ? -1 : skin, face_t + 0.001, disp_z, disp_z + disp_h + play_top);
         if (!slim) grille();
         ycyl(ldr_x, -1, face_t + 5, ldr_z, 5.3);
         // speaker wires leave the chamber here
@@ -297,7 +306,7 @@ module back() {
                 box(dht_x[0], dht_x[1], depth - 12, depth, dht_z[0], dht_z[1]);
                 box(dht_x[0] - wall - 1, dht_x[0] + 1, depth - 11, depth - 6, dht_z[1] - 6, dht_z[1] - 2);   // wires
             }
-            for (s = board_spots) post(spot_x(s), y_solder + s[2] + post_gap, spot_z(s));
+            for (s = board_spots) post(spot_x(s), y_post + s[2], spot_z(s));
             if (!slim) for (s = [-1, 1]) post(spk_x + s * 12, chamber_y - 1.7, spk_z);     // hold the speaker lid
         }
         // DC plug
@@ -379,7 +388,9 @@ module board_parts() {
     for (p = [[117.2, 17], [65.5, 12.5]]) ycyl(disp_x + p[0], y_solder, y_solder + 7.7, pcb_z + p[1], 6.4);  // capacitors
     box(disp_x + 53, disp_x + 63, y_solder, y_solder + 3.3, pcb_z + 23, pcb_z + 31);                // USB-C
 }
-module plugs() box(disp_x + 61, disp_x + 119, y_solder, y_solder + 13.5, pcb_z + 0.6, pcb_z + 7);   // JST sockets and plugs
+module plugs() box(disp_x + 61, disp_x + 119, y_solder, y_matrix + plug_reach, pcb_z + 0.6, pcb_z + 7);   // JST sockets and plugs
+// smoked acrylic strip, taped to the front of the face
+module acrylic_strip() box(x_in + tol, x_in + in_w - tol, -acr_t, 0, acr_z[0], acr_z[1]);
 module dotglow_board() { board_pcb(); board_parts(); plugs(); }
 module speaker() {
     if (slim) translate([spk_x, spk_y, z_in + 0.01]) {
@@ -408,6 +419,7 @@ module assembly() {
     if (design == "pine") { color([0.85, 0.68, 0.43]) wood(); color("dodgerblue") brackets(); }
     else color([0.17, 0.19, 0.22]) frame();
     color("white") matrix();
+    if (acrylic) color([0.1, 0.02, 0.02, 0.6]) acrylic_strip();
     color("seagreen") { display_pcb(); board_pcb(); }
     color("dimgray") { board_parts(); speaker(); dc_jack(); }
     color("ivory") plugs();
@@ -439,6 +451,7 @@ else if (part == "asm_frame")     frame();
 else if (part == "asm_bottom" || part == "asm_top" || part == "asm_left" || part == "asm_right")
     plank(part == "asm_bottom" ? "bottom" : part == "asm_top" ? "top" : part == "asm_left" ? "left" : "right");
 else if (part == "asm_matrix")    matrix();
+else if (part == "asm_acrylic")   acrylic_strip();
 else if (part == "asm_pcbs")      { display_pcb(); board_pcb(); }
 else if (part == "asm_parts")     board_parts();
 else if (part == "asm_plugs")     plugs();

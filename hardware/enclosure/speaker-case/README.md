@@ -27,6 +27,24 @@ No snap latches and no screws on the display.
 4. The speaker drops into a ring and a lid sits behind it (designs 1 and 2), or goes into a pod screwed from
    underneath (design 3).
 
+## Front window: printed skin or smoked acrylic
+
+| | Printed skin (`face_gap-*.stl`) | Smoked acrylic (`face-for-acrylic_gap-*.stl`) |
+|---|---|---|
+| Front over the LEDs | 0.6 mm of the face filament | open window, dark acrylic strip on top |
+| Digits | soft; **white filament blurs them badly** (tried) | sharp, good contrast (recommended) |
+| Extra to buy | nothing | acrylic, thin double-sided tape |
+
+![Acrylic fronts](renders/acrylic-lineup.jpg)
+
+**Acrylic strip: 133 x 44 mm**, the same for all three designs. Smoked grey (transparent) or red tinted, 2 mm
+(1 or 3 mm also fit: it sits on top of the face). Do not use solid black. A cheaper test: clear sheet with dark
+window film on it. Print the face in black or another dark colour, so no light edge shows through the tint.
+
+Fit it last: screw the face on, stick **thin** double-sided tape (about 0.1 mm) on the face above and below the
+window, peel the protective film and press the strip on, level with the top of the face. It covers the two upper
+screws; lift it to open the face again. The display touches the back of the strip.
+
 ## Display clearance: 1, 1.5 or 2 mm
 
 Print the **gauge** first (`stl/fit-test/`, about 15 minutes each). It is the left end of the pocket. Push your
@@ -34,12 +52,13 @@ display into it and choose the size that slides in without force; then print tha
 
 | File suffix | Free space at each side | Free space above | Pocket, W x H (mm) |
 |---|---|---|---|
-| `clear-1.0mm` | 1 mm | 2 mm | 130 x 34 |
-| `clear-1.5mm` (start here) | 1.5 mm | 3 mm | 131 x 35 |
-| `clear-2.0mm` | 2 mm | 3 mm (the upper screw bars set the limit) | 132 x 35 |
+| `gap-1.0mm` | 1 mm | 2 mm | 130 x 34 |
+| `gap-1.5mm` (start here) | 1.5 mm | 3 mm | 131 x 35 |
+| `gap-2.0mm` | 2 mm | 3 mm (the upper screw bars set the limit) | 132 x 35 |
 
 If it rattles, push a strip from `stl/fit-test/shims.stl` (0.5, 1, 1.5 mm) or a bit of foam tape beside it.
-Only the face and the gauge change with the clearance.
+Only the face and the gauge change with the clearance. With the acrylic window use 1 or 1.5 mm: at 2 mm the
+sides of the window frame are very thin.
 
 ## Pictures
 
@@ -65,6 +84,7 @@ The wood grain and the lit digits are drawn by the render program; your wood and
 | DC-005 jack (PCB type) | 1 | to U10, **5 V only** |
 | JST XA leads: 2-pin x 4, 3-pin x 1 | | button, sensor, speaker, jack; DHT11 |
 | Foam tape, 2 mm | | on the posts and behind the speaker |
+| Smoked acrylic 133 x 44 mm + thin double-sided tape | 1 | only for the acrylic front |
 | Glue (cyanoacrylate or epoxy) | | brackets, switch holder, jack |
 | Rubber stick-on feet | 4 | designs 1 and 2 (design 3 has printed feet) |
 | 5 V, 2 A adapter, centre positive | 1 | |
@@ -87,8 +107,8 @@ The top and bottom planks cover the ends of the side planks.
 
 PETG or PLA, 0.2 mm layers, 3 walls, 15 % infill, **no supports**. Every STL is already turned the way it prints
 (face: front down; back: outside down; frame: back edge down; bracket: legs down; pod: closed end down). The
-largest part is 146 x 102 mm (back of design 1). The face skin in front of the LEDs is 0.6 mm: black filament, first layers slow. If the
-digits look too dim or patchy, set `skin = 0` and put smoked film or acrylic in front.
+largest part is 146 x 102 mm (back of design 1). The printed skin in front of the LEDs is 0.6 mm: first layers slow. If you do not like
+how the digits look through it, use the acrylic face instead.
 
 ## Assembly
 
@@ -113,7 +133,8 @@ Nothing to glue: continue with "All designs".
    set the lid on its ledges.
    **Speaker, design 3:** push it into the pod, face outwards, with foam behind it; lead the wires out of the slot;
    place the pod on the floor of the frame and screw it from underneath (2 screws). Push in the four feet.
-4. Slide the **face** into the frame from the front and drive the 4 screws.
+4. Slide the **face** into the frame from the front and drive the 4 screws. (Acrylic front: stick the strip on at
+   the very end.)
 5. **Back panel:** glue the DC jack into its cradle and the DHT11 into its pocket. Stick foam tape on the tips of
    the three board posts.
 6. Put the **display** (with the board on it) into the pocket from behind. Plug in the leads.
@@ -136,19 +157,21 @@ slots, 32 mm apart, for hanging the clock on a wall.
 |---|---|---|
 | Speaker diameter, depth | 45, 10 mm | `spk_d`, `spk_t` |
 | Switch body, cap diameter, bottom to cap top | 12, 12.6, 12.5 mm | `switch_body`, `switch_cap`, `switch_h` |
-| Gap between display board and DotGlow board | 12 mm | `board_gap` |
+| **LED front to the back of the DotGlow board** | 26 mm (photos: 25.5 to 26) | `stack` |
+| LED front to the back of the plugs and wires | 38 mm | `plug_reach` |
 | Plank width, thickness | 40, 6 mm | `plank_w`, `plank_t` |
 | DHT11 | fits a pocket 30 x 20 mm (design 3: 18 x 34) | `dht_x`, `dht_z` |
 
-Also try your plugs: there is about 16 mm behind the board in designs 1 and 2 for the sockets and plugs (design 3
-has 28 mm).
-The posts expect a **V1 board** (they press on empty spots and on the ESP32 module).
+Also try your plugs: in designs 1 and 2 there is about 13 mm behind the board for the sockets and plugs (design 3
+has 25 mm). The posts expect a **V1 board** (they press on empty spots and on the ESP32 module) and stop 1 mm short
+of it; fill the rest with foam tape. **Measure `stack` before printing a back panel:** a post that is too long stops
+the back from closing.
 
 ## Files
 
 | File | What |
 |---|---|
-| `speaker_case.scad` | the whole model (OpenSCAD); `design = "pine" / "printed" / "slim"` |
+| `speaker_case.scad` | the whole model (OpenSCAD); `design = "pine" / "printed" / "slim"`, `window = "skin" / "acrylic"` |
 | `export.py` | writes every STL and [stl/PARTS.md](stl/PARTS.md), checks that each part is one closed body |
 | `render.py` | the pictures (Blender: `blender -b -P render.py`) |
 | `NOTES.md`, `concept-*.svg` | photo measurements and the earlier concept drawings |

@@ -68,6 +68,11 @@ firmware does not read a DHT sensor yet.
 
 ## Model decisions
 
+- Front: first test in white filament (2026-11-29) lights up but blurs the digits. Added `window = "acrylic"`: open
+  window and a smoked acrylic strip (133 x 44) taped on the face.
+- Correction (2026-11-29): the first model put the back of the DotGlow board 23.8 mm behind the front, although the
+  photos say 25.5 to 26 behind the LEDs. The posts were about 2 mm too long. Now `stack = 26`. Back panels exported
+  before this are wrong.
 - Display fit: free space of 1, 1.5 or 2 mm beside the display, chosen with the printed gauge. It stands on a shelf;
   above it there is twice that, at most 3 mm (the upper screw bars).
 - No latches (printed upright they break) and no screws on the display: foam tipped posts on the back panel.

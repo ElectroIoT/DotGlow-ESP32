@@ -41,10 +41,11 @@ def export_stls(folder):
     def one(job):
         design, part = job
         path = folder / f'{design}-{part}.stl'
-        subprocess.run([OPENSCAD, '-o', str(path), '-D', f'design="{design}"', '-D', f'part="asm_{part}"',
-                        str(HERE / 'speaker_case.scad')], check=True, capture_output=True)
+        name, window = (part[:-8], 'acrylic') if part.endswith('_acrylic') else (part, 'acrylic' if part == 'acrylic' else 'skin')
+        subprocess.run([OPENSCAD, '-o', str(path), '-D', f'design="{design}"', '-D', f'part="asm_{name}"',
+                        '-D', f'window="{window}"', str(HERE / 'speaker_case.scad')], check=True, capture_output=True)
     with ThreadPoolExecutor(6) as pool:
-        list(pool.map(one, [(d, p) for d, parts in PARTS.items() for p in parts]))
+        list(pool.map(one, [(d, p) for d, parts in PARTS.items() for p in parts + ['face_acrylic', 'acrylic']]))
 
 
 # ---------------------------------------------------------------- materials
@@ -109,7 +110,8 @@ def look(part):
              'plugs': ('plugs', (0.75, 0.72, 0.62), 0.5), 'speaker': ('speaker', (0.11, 0.11, 0.12), 0.3, 0.8),
              'jack': ('jack', (0.01, 0.01, 0.01), 0.3), 'dht': ('DHT11', (0.02, 0.3, 0.75), 0.45),
              'swbase': ('switch body', (0.02, 0.02, 0.02), 0.35), 'swtop': ('red cap', (0.72, 0.012, 0.008), 0.25),
-             'ldr': ('LDR', (0.75, 0.35, 0.05), 0.25)}
+             'ldr': ('LDR', (0.75, 0.35, 0.05), 0.25),
+             'acrylic': ('smoked acrylic', (0.006, 0.002, 0.002), 0.04)}
     if part in ('bottom', 'top'):
         return pine(f'pine {part}', (0.45, 3.2, 9.0), 1.3 if part == 'top' else 4.1)
     if part in ('left', 'right'):
@@ -122,39 +124,40 @@ def clear():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
-def add_case(folder, design, at=(0, 0, 0), skip=(), move=None, lit=True):
+def add_case(folder, design, at=(0, 0, 0), skip=(), move=None, lit=True, acrylic=False):
     """One case; `move` shifts parts (mm) for exploded views."""
     move = move or {}
     objects = []
-    for part in PARTS[design]:
+    for part in PARTS[design] + (['acrylic'] if acrylic else []):
         if part in skip:
             continue
-        path = folder / f'{design}-{part}.stl'
+        path = folder / f'{design}-{part}{"_acrylic" if acrylic and part == "face" else ""}.stl'
         bpy.ops.wm.stl_import(filepath=str(path), global_scale=S)
         o = bpy.context.selected_objects[0]
         o.name = f'{design} {part}'
         o.data.materials.clear()
         o.data.materials.append(look(part))
         o.location = (Vector(at) + Vector(move.get(part, (0, 0, 0)))) * S
-        if part in ('face', 'back', 'frame', 'bottom', 'top', 'left', 'right', 'brackets', 'swtop', 'feet'):
+        if part in ('acrylic', 'face', 'back', 'frame', 'bottom', 'top', 'left', 'right', 'brackets', 'swtop', 'feet'):
             bevel = o.modifiers.new('soft edges', 'BEVEL')
             bevel.width, bevel.segments = 0.45 * S, 2
             bevel.limit_method, bevel.angle_limit = 'ANGLE', math.radians(40)
         objects.append(o)
     if lit:
-        objects += leds(design, Vector(at) + Vector(move.get('face', (0, 0, 0))))
+        front = Vector((0, -2.0, 0)) if acrylic else Vector((0, 0, 0))       # the strip is 2 mm proud
+        objects += leds(design, Vector(at) + Vector(move.get('face', (0, 0, 0))) + front)
     if not move:
-        objects += screws(design, Vector(at), 'face' not in skip, 'back' not in skip)
+        objects += screws(design, Vector(at), 'face' not in skip, 'back' not in skip, acrylic)
     return objects
 
 
-def screws(design, at, front, back):
+def screws(design, at, front, back, acrylic=False):
     g = GEOM[design]
     steel = material('screw', (0.12, 0.12, 0.13), 0.35, 1.0)
     hole = material('screw socket', (0.004, 0.004, 0.004), 0.8)
     xs = (g['wt'] + 3.5, g['wt'] + 134 - 3.5)
     zs = (g['wt'] + 3.5, g['wt'] + g['bay'] + 44 - 3.5)
-    places = [(x, -0.05, z, -1) for x in xs for z in zs] if front else []
+    places = [(x, -0.05, z, -1) for x in xs for z in (zs[:1] if acrylic else zs)] if front else []   # strip covers the top two
     if back:                     # none at the top left corner (antenna)
         places += [(x, g['depth'] + 2.05, z, 1) for x in xs for z in zs if not (x == xs[0] and z == zs[1])]
     objects = []
@@ -325,6 +328,18 @@ def pictures(folder):
             if design == 'pine':
                 move.update({'top': (0, 0, 14), 'bottom': (0, 0, -14), 'left': (-20, 0, 0), 'right': (20, 0, 0)})
             stage(add_case(folder, design, move=move, lit=False), -52, 24, None, f'{number}-exploded', tall, margin=1.04)
+
+    if shot('acrylic-lineup'):
+        clear()
+        objects = []
+        for i, (design, title) in enumerate((('pine', '1  Pine radio'), ('printed', '2  Printed radio'), ('slim', '3  Slim, speaker down'))):
+            x = i * 185
+            objects += add_case(folder, design, (x, 0, 6 if design == 'slim' else 0), acrylic=True)
+            objects.append(label(title, x + 73, -36, 0.3, 13))
+        stage(objects, -14, 17, 0, 'acrylic-lineup', (2000, 900), lens=85, margin=1.04)
+    if shot('acrylic-slim'):
+        clear()
+        stage(add_case(folder, 'slim', acrylic=True), -27, 20, -6, 'acrylic-slim', wide, margin=1.22)
 
     if shot('3-slim-underside'):
         clear()
