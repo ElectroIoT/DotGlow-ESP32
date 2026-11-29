@@ -11,7 +11,8 @@ top, a light sensor on the front, and a DHT11 and a DC jack at the back.
 | Body | pine planks + 4 printed brackets | one printed frame | one printed frame |
 | Outside, W x H x D (mm) | 146 x 102 x 42 + feet | 138.8 x 94.8 x 42 + feet | 138.8 x 61.8 x 54, + 6 mm feet |
 | Plastic, one set (estimate, [details](stl/PARTS.md)) | about 86 g | about 129 g | about 117 g |
-| Print files | [stl/1-pine](stl/1-pine) | [stl/2-printed](stl/2-printed) | [stl/3-slim](stl/3-slim) |
+| Print files, printed skin | [stl/1-pine](stl/1-pine) | [stl/2-printed](stl/2-printed) | [stl/3-slim](stl/3-slim) |
+| Print files, acrylic front | [stl/1-pine-acrylic](stl/1-pine-acrylic) | [stl/2-printed-acrylic](stl/2-printed-acrylic) | [stl/3-slim-acrylic](stl/3-slim-acrylic) |
 | Switch hole in the top, 13 mm | 38 mm from the right end, 32 mm from the front | in the frame | in the frame |
 
 **Status:** checked on the computer (no parts collide, display and board slide in). **Nothing has been printed or
@@ -29,21 +30,35 @@ No snap latches and no screws on the display.
 
 ## Front window: printed skin or smoked acrylic
 
-| | Printed skin (`face_gap-*.stl`) | Smoked acrylic (`face-for-acrylic_gap-*.stl`) |
+| | Printed skin | Smoked acrylic (recommended) |
 |---|---|---|
-| Front over the LEDs | 0.6 mm of the face filament | open window, dark acrylic strip on top |
-| Digits | soft; **white filament blurs them badly** (tried) | sharp, good contrast (recommended) |
-| Extra to buy | nothing | acrylic, thin double-sided tape |
+| Folders | `stl/1-pine`, `2-printed`, `3-slim` | `stl/1-pine-acrylic`, `2-printed-acrylic`, `3-slim-acrylic` |
+| Front over the LEDs | 0.6 mm of the face filament | open window under a dark acrylic plate |
+| Digits | soft; **white filament blurs them badly** (tried) | sharp, good contrast |
+| Outside width, design 1 / 2 / 3 (mm) | 146 / 138.8 / 138.8 | **152 / 144.8 / 144.8** |
+| Pine top and bottom (design 1) | 146 mm | **152 mm** |
+
+**Print every part from one folder.** The acrylic version is 6 mm wider, so its frame, back and face do not fit the
+printed-skin parts. Heights, depths and the switch hole position (38 mm from the right end in pine) are the same.
 
 ![Acrylic fronts](renders/acrylic-lineup.jpg)
 
-**Acrylic strip: 133 x 44 mm**, the same for all three designs. Smoked grey (transparent) or red tinted, 2 mm
-(1 or 3 mm also fit: it sits on top of the face). Do not use solid black. A cheaper test: clear sheet with dark
-window film on it. Print the face in black or another dark colour, so no light edge shows through the tint.
+### The acrylic plate
 
-Fit it last: screw the face on, stick **thin** double-sided tape (about 0.1 mm) on the face above and below the
-window, peel the protective film and press the strip on, level with the top of the face. It covers the two upper
-screws; lift it to open the face again. The display touches the back of the strip.
+**Cut 139 x 45.5 mm**, the same for all three designs. Smoked grey (transparent) or red tinted, about 2 mm (1 or
+3 mm also fit: it sits on top of the face). Do not use solid black. A cheaper test: clear sheet with dark window film
+on it. Print the face in black or another dark colour, so no light edge shows through the tint.
+
+Glue margin on the face: about **4 mm left, right and below** the window, and 6 mm or more above it.
+
+1. Screw the face on first. The two upper screws end up under the acrylic; the clock opens from the back, so the face
+   stays in.
+2. Put a **thin** line of glue on the margin only, a little away from the window: clear silicone or UV glue, or thin
+   double-sided tape. **No superglue:** it fogs and cracks acrylic.
+3. Peel the protective film from the inner side, press the plate on, level with the top and sides of the face, and
+   peel the outer film.
+
+The display touches the back of the plate.
 
 ## Display clearance: 1, 1.5 or 2 mm
 
@@ -57,8 +72,7 @@ display into it and choose the size that slides in without force; then print tha
 | `gap-2.0mm` | 2 mm | 3 mm (the upper screw bars set the limit) | 132 x 35 |
 
 If it rattles, push a strip from `stl/fit-test/shims.stl` (0.5, 1, 1.5 mm) or a bit of foam tape beside it.
-Only the face and the gauge change with the clearance. With the acrylic window use 1 or 1.5 mm: at 2 mm the
-sides of the window frame are very thin.
+Only the face and the gauge change with the clearance.
 
 ## Pictures
 
@@ -84,7 +98,7 @@ The wood grain and the lit digits are drawn by the render program; your wood and
 | DC-005 jack (PCB type) | 1 | to U10, **5 V only** |
 | JST XA leads: 2-pin x 4, 3-pin x 1 | | button, sensor, speaker, jack; DHT11 |
 | Foam tape, 2 mm | | on the posts and behind the speaker |
-| Smoked acrylic 133 x 44 mm + thin double-sided tape | 1 | only for the acrylic front |
+| Smoked acrylic 139 x 45.5 mm + clear glue or thin double-sided tape | 1 | only for the acrylic version |
 | Glue (cyanoacrylate or epoxy) | | brackets, switch holder, jack |
 | Rubber stick-on feet | 4 | designs 1 and 2 (design 3 has printed feet) |
 | 5 V, 2 A adapter, centre positive | 1 | |
@@ -92,7 +106,8 @@ The wood grain and the lit digits are drawn by the render program; your wood and
 
 ## Pine cut list (design 1)
 
-Straight cuts only. Measure your planks first; if they are not 40 x 6 mm, change `plank_w` and `plank_t` and export
+Straight cuts only. **Acrylic version: top and bottom are 152 mm**; cut one 152 and one 90 from each of two planks.
+Measure your planks first; if they are not 40 x 6 mm, change `plank_w` and `plank_t` and export
 again.
 
 | Piece | Qty | Size (mm) | From |
@@ -107,7 +122,7 @@ The top and bottom planks cover the ends of the side planks.
 
 PETG or PLA, 0.2 mm layers, 3 walls, 15 % infill, **no supports**. Every STL is already turned the way it prints
 (face: front down; back: outside down; frame: back edge down; bracket: legs down; pod: closed end down). The
-largest part is 146 x 102 mm (back of design 1). The printed skin in front of the LEDs is 0.6 mm: first layers slow. If you do not like
+largest part is 152 x 102 mm (back of design 1, acrylic). The printed skin in front of the LEDs is 0.6 mm: first layers slow. If you do not like
 how the digits look through it, use the acrylic face instead.
 
 ## Assembly
@@ -133,8 +148,8 @@ Nothing to glue: continue with "All designs".
    set the lid on its ledges.
    **Speaker, design 3:** push it into the pod, face outwards, with foam behind it; lead the wires out of the slot;
    place the pod on the floor of the frame and screw it from underneath (2 screws). Push in the four feet.
-4. Slide the **face** into the frame from the front and drive the 4 screws. (Acrylic front: stick the strip on at
-   the very end.)
+4. Slide the **face** into the frame from the front and drive the 4 screws. (Acrylic version: glue the plate on
+   after this step.)
 5. **Back panel:** glue the DC jack into its cradle and the DHT11 into its pocket. Stick foam tape on the tips of
    the three board posts.
 6. Put the **display** (with the board on it) into the pocket from behind. Plug in the leads.

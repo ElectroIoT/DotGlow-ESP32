@@ -69,7 +69,9 @@ firmware does not read a DHT sensor yet.
 ## Model decisions
 
 - Front: first test in white filament (2026-11-29) lights up but blurs the digits. Added `window = "acrylic"`: open
-  window and a smoked acrylic strip (133 x 44) taped on the face.
+  window and a smoked acrylic plate glued on the face.
+- Acrylic version made 6 mm wider (`acr_extra`) for about 4 mm of glue margin beside the window; plate 139 x 45.5,
+  pine top and bottom 152. It has its own STL folders.
 - Correction (2026-11-29): the first model put the back of the DotGlow board 23.8 mm behind the front, although the
   photos say 25.5 to 26 behind the LEDs. The posts were about 2 mm too long. Now `stack = 26`. Back panels exported
   before this are wrong.

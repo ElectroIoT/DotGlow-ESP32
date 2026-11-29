@@ -20,19 +20,24 @@ FILL = 0.9           # these thin parts print almost solid with 3 walls
 # folder: (title, design, [(file, part, pieces to print)])
 FOLDERS = {
     '1-pine': ('Design 1: pine frame, speaker in front', 'pine', [
-        ('face', 'face', 1), ('face-for-acrylic', 'face', 1), ('back', 'back', 1), ('bracket_print-4', 'bracket', 4),
+        ('face', 'face', 1), ('back', 'back', 1), ('bracket_print-4', 'bracket', 4),
         ('speaker_lid', 'spk_lid', 1), ('switch_holder', 'switch_holder', 1)]),
     '2-printed': ('Design 2: all printed, speaker in front', 'printed', [
-        ('frame', 'frame', 1), ('face', 'face', 1), ('face-for-acrylic', 'face', 1), ('back', 'back', 1),
+        ('frame', 'frame', 1), ('face', 'face', 1), ('back', 'back', 1),
         ('speaker_lid', 'spk_lid', 1), ('switch_holder', 'switch_holder', 1)]),
     '3-slim': ('Design 3: slim, speaker facing down', 'slim', [
-        ('frame', 'frame', 1), ('face', 'face', 1), ('face-for-acrylic', 'face', 1), ('back', 'back', 1),
+        ('frame', 'frame', 1), ('face', 'face', 1), ('back', 'back', 1),
         ('speaker_pod', 'pod', 1),
         ('foot_print-4', 'foot', 4), ('switch_holder', 'switch_holder', 1)]),
     'fit-test': ('Print first: clearance test (any design)', 'pine', [
         ('gauge', 'gauge', 1), ('shims', 'shims', 1)]),
 }
 PER_CLEARANCE = {'face', 'gauge'}
+# the same designs for the acrylic front: 6 mm wider, open window; every file differs, so each has its own folder
+for _name in ('1-pine', '2-printed', '3-slim'):
+    _title, _design, _parts = FOLDERS[_name]
+    FOLDERS[f'{_name}-acrylic'] = (f'{_title}, ACRYLIC front', _design, _parts)
+FOLDERS = dict(sorted(FOLDERS.items()))
 
 
 def jobs():
@@ -46,7 +51,7 @@ def jobs():
 def render(job):
     _, design, part, c, _, path = job
     path.parent.mkdir(parents=True, exist_ok=True)
-    window = 'acrylic' if 'acrylic' in path.name else 'skin'
+    window = 'acrylic' if path.parent.name.endswith('-acrylic') else 'skin'
     r = subprocess.run([OPENSCAD, '-o', str(path), '-D', f'design="{design}"', '-D', f'disp_clear={c}', '-D', f'window="{window}"',
                         '-D', f'part="{part}"', str(HERE / 'speaker_case.scad')], capture_output=True, text=True)
     bad = [line for line in r.stderr.splitlines() if 'WARNING' in line or 'ERROR' in line]
@@ -111,14 +116,14 @@ def main():
                 continue
             size, cm3, bodies, open_edges = measure(path)
             grams = cm3 * PETG * FILL
-            if (part not in PER_CLEARANCE or c == 1.5) and 'acrylic' not in path.name:
+            if part not in PER_CLEARANCE or c == 1.5:
                 total += grams * count
             expected = 6 if part == 'shims' else 1
             if bodies != expected or open_edges:
                 print(f'CHECK {folder}/{path.name}: {bodies} bodies (expected {expected}), {open_edges} open edges')
             lines.append(f'| {path.name} | {count} | {size[0]:.1f} x {size[1]:.1f} x {size[2]:.1f} | {grams:.0f} |')
         if folder != 'fit-test':
-            lines += ['', f'**One complete set: about {total:.0f} g** (one printed-skin face, 1.5 mm).']
+            lines += ['', f'**One complete set: about {total:.0f} g** (one face, 1.5 mm).']
             print(f'{folder}: about {total:.0f} g')
         lines.append('')
     (HERE / 'stl' / 'PARTS.md').write_text('\n'.join(lines), encoding='utf-8')

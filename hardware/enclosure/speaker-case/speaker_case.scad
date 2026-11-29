@@ -37,12 +37,13 @@ stack      = 26;     // LED front to the back of the DotGlow board (read from ph
 plug_reach = 38;     // LED front to the back of the plugs and wires
 
 /* [Case] */
-in_w       = 134;    // inside width (128 mm boards + 3 mm each side)
+base_w     = 134;    // inside width (128 mm boards + 3 mm each side)
+acr_extra  = 6;      // the acrylic version is this much wider: glue margin beside the window
 face_t     = 2.0;
 window     = "skin"; // skin = thin printed front over the LEDs; acrylic = open window under a smoked acrylic strip
 skin       = 0.6;    // thickness of the printed skin
 acr_t      = 2;      // acrylic strip thickness (any, it sits on top of the face)
-acr_below  = 2.5;    // how far the strip reaches below the display
+acr_below  = 4;      // glue margin under the window: how far the strip reaches below the display
 back_t     = 2.0;
 print_wall = 2.4;    // wall of the printed frame
 print_r    = 4;      // corner radius of the printed case
@@ -62,6 +63,7 @@ $fn = 64;
 // ---------- derived ----------
 c      = disp_clear;
 play_top = min(2 * c, 3);          // free height above the standing display (the upper screw bars start at 3)
+in_w   = base_w + (window == "acrylic" ? acr_extra : 0);
 slim   = design == "slim";
 wt     = design == "pine" ? plank_t : print_wall;
 depth  = slim ? slim_depth : plank_w;
@@ -94,7 +96,7 @@ sw_x   = x_in + in_w - 32;
 sw_y   = slim ? 38 : 32;
 jack_x = x_in + (slim ? 16 : 26);
 jack_z = z_in + 22;
-dht_x  = slim ? [x_in + 111, x_in + 129] : [x_in + 96, x_in + 126];   // DHT11 pocket on the back panel
+dht_x  = slim ? [x_in + in_w - 23, x_in + in_w - 5] : [x_in + in_w - 38, x_in + in_w - 8];   // DHT11 pocket on the back panel
 dht_z  = slim ? [z_in + 10, z_in + 44] : [z_in + 18, z_in + 38];
 drop   = switch_h - wt - switch_proud;   // underside of the switch below the inside of the top
 
@@ -389,7 +391,7 @@ module board_parts() {
     box(disp_x + 53, disp_x + 63, y_solder, y_solder + 3.3, pcb_z + 23, pcb_z + 31);                // USB-C
 }
 module plugs() box(disp_x + 61, disp_x + 119, y_solder, y_matrix + plug_reach, pcb_z + 0.6, pcb_z + 7);   // JST sockets and plugs
-// smoked acrylic strip, taped to the front of the face
+// smoked acrylic strip, glued to the front of the face
 module acrylic_strip() box(x_in + tol, x_in + in_w - tol, -acr_t, 0, acr_z[0], acr_z[1]);
 module dotglow_board() { board_pcb(); board_parts(); plugs(); }
 module speaker() {

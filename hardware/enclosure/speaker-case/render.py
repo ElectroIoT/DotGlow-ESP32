@@ -41,11 +41,11 @@ def export_stls(folder):
     def one(job):
         design, part = job
         path = folder / f'{design}-{part}.stl'
-        name, window = (part[:-8], 'acrylic') if part.endswith('_acrylic') else (part, 'acrylic' if part == 'acrylic' else 'skin')
+        name, window = (part[:-8], 'acrylic') if part.endswith('_acrylic') else (part, 'skin')
         subprocess.run([OPENSCAD, '-o', str(path), '-D', f'design="{design}"', '-D', f'part="asm_{name}"',
                         '-D', f'window="{window}"', str(HERE / 'speaker_case.scad')], check=True, capture_output=True)
     with ThreadPoolExecutor(6) as pool:
-        list(pool.map(one, [(d, p) for d, parts in PARTS.items() for p in parts + ['face_acrylic', 'acrylic']]))
+        list(pool.map(one, [(d, p) for d, parts in PARTS.items() for p in parts + [q + '_acrylic' for q in parts + ['acrylic']]]))
 
 
 # ---------------------------------------------------------------- materials
@@ -131,7 +131,7 @@ def add_case(folder, design, at=(0, 0, 0), skip=(), move=None, lit=True, acrylic
     for part in PARTS[design] + (['acrylic'] if acrylic else []):
         if part in skip:
             continue
-        path = folder / f'{design}-{part}{"_acrylic" if acrylic and part == "face" else ""}.stl'
+        path = folder / f'{design}-{part}{"_acrylic" if acrylic else ""}.stl'
         bpy.ops.wm.stl_import(filepath=str(path), global_scale=S)
         o = bpy.context.selected_objects[0]
         o.name = f'{design} {part}'
@@ -145,7 +145,7 @@ def add_case(folder, design, at=(0, 0, 0), skip=(), move=None, lit=True, acrylic
         objects.append(o)
     if lit:
         front = Vector((0, -2.0, 0)) if acrylic else Vector((0, 0, 0))       # the strip is 2 mm proud
-        objects += leds(design, Vector(at) + Vector(move.get('face', (0, 0, 0))) + front)
+        objects += leds(design, Vector(at) + Vector(move.get('face', (0, 0, 0))) + front, width=140 if acrylic else 134)
     if not move:
         objects += screws(design, Vector(at), 'face' not in skip, 'back' not in skip, acrylic)
     return objects
@@ -155,7 +155,7 @@ def screws(design, at, front, back, acrylic=False):
     g = GEOM[design]
     steel = material('screw', (0.12, 0.12, 0.13), 0.35, 1.0)
     hole = material('screw socket', (0.004, 0.004, 0.004), 0.8)
-    xs = (g['wt'] + 3.5, g['wt'] + 134 - 3.5)
+    xs = (g['wt'] + 3.5, g['wt'] + (140 if acrylic else 134) - 3.5)
     zs = (g['wt'] + 3.5, g['wt'] + g['bay'] + 44 - 3.5)
     places = [(x, -0.05, z, -1) for x in xs for z in (zs[:1] if acrylic else zs)] if front else []   # strip covers the top two
     if back:                     # none at the top left corner (antenna)
@@ -172,10 +172,10 @@ def screws(design, at, front, back, acrylic=False):
     return objects
 
 
-def leds(design, at, text='12:45'):
+def leds(design, at, text='12:45', width=134):
     """The LEDs shining through the printed skin."""
     g = GEOM[design]
-    disp_x, disp_z = g['wt'] + 3, g['wt'] + g['bay'] + 2
+    disp_x, disp_z = g['wt'] + (width - 128) / 2, g['wt'] + g['bay'] + 2
     columns = []
     for ch in text:
         glyph = DIGITS[ch]
@@ -337,6 +337,9 @@ def pictures(folder):
             objects += add_case(folder, design, (x, 0, 6 if design == 'slim' else 0), acrylic=True)
             objects.append(label(title, x + 73, -36, 0.3, 13))
         stage(objects, -14, 17, 0, 'acrylic-lineup', (2000, 900), lens=85, margin=1.04)
+    if shot('acrylic-pine'):
+        clear()
+        stage(add_case(folder, 'pine', acrylic=True), -27, 20, 0, 'acrylic-pine', wide, margin=1.22)
     if shot('acrylic-slim'):
         clear()
         stage(add_case(folder, 'slim', acrylic=True), -27, 20, -6, 'acrylic-slim', wide, margin=1.22)
