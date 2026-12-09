@@ -9,8 +9,12 @@
 //
 //   tap  -> clock showing: open the stopwatch and start; stopwatch showing: start / pause
 //   hold -> running or paused with time: reset to 0;  already at 0: back to the clock
+//   stopped (or opened and not started) for cfg.swExit's time: back to the clock by itself
 
-static const uint32_t IDLE_EXIT_MS = 30UL * 60 * 1000;   // paused this long: back to the clock
+static const uint16_t EXIT_SEC[SW_EXIT_COUNT]  = {10, 30, 60, 300, 1800, 0};   // 0 = never
+static const char*    EXIT_NAME[SW_EXIT_COUNT] = {"10 s", "30 s", "1 min", "5 min", "30 min", "Never"};
+
+const char* stopwatchExitName(int i) { return i >= 0 && i < SW_EXIT_COUNT ? EXIT_NAME[i] : ""; }
 
 static bool     active  = false;
 static bool     running = false;
@@ -74,7 +78,8 @@ String stopwatchJson() {
 
 bool stopwatchLoop() {
     if (!active) return false;
-    if (!running && millis() - idleSince > IDLE_EXIT_MS) { swClose(); return false; }
+    const uint16_t exitSec = EXIT_SEC[cfg.swExit < SW_EXIT_COUNT ? cfg.swExit : DEF_SW_EXIT];
+    if (!running && exitSec && millis() - idleSince > exitSec * 1000UL) { swClose(); return false; }
     static uint32_t lastFrame = 0;
     if (millis() - lastFrame >= 30) {
         lastFrame = millis();

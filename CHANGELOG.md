@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (0.4.2)
+- Stopwatch goes back to the clock by itself after it stops: 30 seconds by default (was 30 minutes, fixed). The new
+  setting `swExit` (10 s, 30 s, 1 min, 5 min, 30 min, never) is in the app under Stopwatch.
+
 ## 0.4.1 (2026-11-28)
 
 ### Fixed

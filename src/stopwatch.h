@@ -8,3 +8,6 @@ bool     stopwatchLoop();                           // true while the stopwatch 
 bool     stopwatchCommand(const String& action);    // start, pause, toggle, reset, open, exit
 String   stopwatchJson();                           // {"on","run","ms"}
 uint32_t stopwatchMs();
+
+static const uint8_t SW_EXIT_COUNT = 6;             // choices for "back to the clock after it stopped"
+const char* stopwatchExitName(int i);               // "10 s", "30 s", ... "Never"

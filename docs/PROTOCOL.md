@@ -73,12 +73,12 @@ Requests are handled one at a time in the clock's main loop. Slow operations (`s
 **Setting keys for `set`:** `br`, `autoDim`, `nightFrom`, `nightTo`, `nightBr`, `fmt24`, `leadingZero`,
 `blinkColon`, `secondsBar`, `showDate`, `autoUpdate`, `roll`, `hourlyAnim`, `bootAnim`, `tz`, `ldrOn`,
 `ldrMin`, `ldrMax`, `ldrInvert`, `modules`, `hwType`, `flipH`, `flipV`, `showSecs`, and from firmware 0.4.0
-`vol` (0-10), `tmrSound`, `swSound`, `snooze` (1-30 minutes).
+`vol` (0-10), `tmrSound`, `swSound`, `snooze` (1-30 minutes), `swExit` (firmware 0.4.2+, see Stopwatch).
 
 ## Alarms, timer and sounds (firmware 0.4.0+)
 
 `config` also reports `"sounds"` (names, the index is the sound number), `"swSounds"` (stopwatch styles, index 0 =
-off), `"maxAlarms"` and `"alarms"`. **An app shows these features only when `sounds` is present**, and builds its
+off), `"swExits"` (0.4.2+: names of the stopwatch return times), `"maxAlarms"` and `"alarms"`. **An app shows these features only when `sounds` is present**, and builds its
 lists from the names, so new sounds need no app update.
 
 An alarm is `{"i","h","m","d","s","on"}`: slot, hour, minute, days (bit 0 = Monday ... bit 6 = Sunday, `0` = ring
@@ -130,4 +130,6 @@ after an hour, HH:MM:SS on 6+ modules; tenths fill the bottom row; paused = blin
 
 Optional button: push button from GPIO4 (ESP32-S3) / GPIO13 (ESP32) to GND, internal pull-up.
 Tap = start / pause (from the clock: open the stopwatch and start). Hold 1.2 s = reset; at 0 = back
-to the clock. Paused for 30 minutes = back to the clock.
+to the clock. A stopped stopwatch goes back to the clock by itself after the time in `swExit` (firmware 0.4.2+;
+index into `swExits`: 10 s, **30 s** (default), 1 min, 5 min, 30 min, never; older firmware: 30 minutes, fixed).
+The time of a stopwatch that went back is cleared. A running stopwatch never goes back by itself.

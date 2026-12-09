@@ -113,10 +113,12 @@ static ApiResult opStatus(bool trusted) {
 // Speaker settings, the alarms and the sound names (the app builds its lists from these).
 static String soundConfigJson() {
     String j = String(",\"vol\":") + cfg.volume + ",\"tmrSound\":" + cfg.timerSound + ",\"swSound\":" + cfg.swSound +
-               ",\"snooze\":" + cfg.snoozeMin + ",\"maxAlarms\":" + MAX_ALARMS + ",\"sounds\":[";
+               ",\"snooze\":" + cfg.snoozeMin + ",\"swExit\":" + cfg.swExit + ",\"maxAlarms\":" + MAX_ALARMS + ",\"sounds\":[";
     for (int i = 0; i < SND_COUNT; i++) j += String(i ? "," : "") + jsonStr(soundName(i));
     j += "],\"swSounds\":[";
     for (int i = 0; i < SWS_COUNT; i++) j += String(i ? "," : "") + jsonStr(swSoundName(i));
+    j += "],\"swExits\":[";
+    for (int i = 0; i < SW_EXIT_COUNT; i++) j += String(i ? "," : "") + jsonStr(stopwatchExitName(i));
     j += "],\"alarms\":[";
     bool first = true;
     for (int i = 0; i < MAX_ALARMS; i++) {
@@ -182,6 +184,7 @@ static ApiResult opSet(const ApiArgs& a) {
     else if (k == "tmrSound")    cfg.timerSound = constrain(n, 0, SND_COUNT - 1);
     else if (k == "swSound")     cfg.swSound = constrain(n, 0, SWS_COUNT - 1);
     else if (k == "snooze")      cfg.snoozeMin = constrain(n, 1, 30);
+    else if (k == "swExit")      cfg.swExit = constrain(n, 0, SW_EXIT_COUNT - 1);
     else if (k == "modules" || k == "hwType") {   // the display driver is set up at boot: restart to apply
         if (k == "modules") cfg.modules = constrain(n, (int)MIN_MODULES, (int)MAX_MODULES);
         else                cfg.hwType = constrain(n, 0, (int)MT_ICSTATION);

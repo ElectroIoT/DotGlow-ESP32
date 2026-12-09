@@ -43,6 +43,7 @@
 
 // ---- Optional stopwatch button (push button from the pin to GND) ---------------------
 // Tap: start / pause (from the clock: open the stopwatch). Hold: reset, then back to the clock.
+// A stopped stopwatch goes back to the clock by itself: 30 s by default, set in the app ("swExit").
 #if CONFIG_IDF_TARGET_ESP32S3
 #define PIN_STOPWATCH   4
 #else
@@ -126,3 +127,4 @@
 #define DEF_BRIGHTNESS  4                     // 0..15
 #define DEF_VOLUME      6                     // 0..10
 #define DEF_SNOOZE_MIN  5
+#define DEF_SW_EXIT     1                     // stopwatch: back to the clock 30 s after it stops (index into stopwatch.cpp)

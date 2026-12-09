@@ -1,13 +1,14 @@
 #include "settings.h"
 #include "config.h"
 #include "sound.h"
+#include "stopwatch.h"
 #include <Preferences.h>
 
 // Stored as one blob in NVS. Changing the layout: append fields at the end of Settings,
 // bump SETTINGS_VER and give the new fields defaults in settingsLoad(), like the other
 // versioned blocks there. A different MAGIC wipes everything back to defaults.
 static const uint32_t MAGIC = 0x44474C31;   // "DGL1"
-static const uint8_t  SETTINGS_VER = 2;
+static const uint8_t  SETTINGS_VER = 3;
 static const char*    NS = "dotglow";
 static const char*    KEY = "cfg";
 
@@ -18,6 +19,7 @@ static void soundDefaults() {
     cfg.timerSound = SND_DIGITAL;
     cfg.swSound    = SWS_BEEP;
     cfg.snoozeMin  = DEF_SNOOZE_MIN;
+    cfg.swExit     = DEF_SW_EXIT;
     memset(cfg.alarms, 0, sizeof(cfg.alarms));
 }
 
@@ -59,6 +61,7 @@ void settingsLoad() {
             memcpy(&cfg, &stored, n);
             // an older blob's trailing padding can overlap newer fields: give those their defaults
             if (stored.ver < 2) soundDefaults();
+            if (stored.ver < 3) cfg.swExit = DEF_SW_EXIT;
         }
     }
     p.end();
@@ -90,6 +93,7 @@ void settingsLoad() {
     if (cfg.timerSound >= SND_COUNT) cfg.timerSound = SND_DIGITAL;
     if (cfg.swSound >= SWS_COUNT) cfg.swSound = SWS_BEEP;
     if (cfg.snoozeMin < 1 || cfg.snoozeMin > 30) cfg.snoozeMin = DEF_SNOOZE_MIN;
+    if (cfg.swExit >= SW_EXIT_COUNT) cfg.swExit = DEF_SW_EXIT;
     for (Alarm& a : cfg.alarms) {
         if (a.used > 1 || a.hour > 23 || a.minute > 59 || a.days > 127 || a.sound >= SND_COUNT) memset(&a, 0, sizeof(a));
         a.on = a.on ? 1 : 0;

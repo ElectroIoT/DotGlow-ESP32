@@ -72,6 +72,8 @@ struct Settings {
     uint8_t  swSound;       // SwSound: stopwatch start / pause / reset cues
     uint8_t  snoozeMin;     // 1..30
     Alarm    alarms[MAX_ALARMS];
+    // version 3
+    uint8_t  swExit;        // stopwatch: index of "back to the clock after it stopped" (see stopwatch.cpp), default 30 s
 };
 
 extern Settings cfg;
