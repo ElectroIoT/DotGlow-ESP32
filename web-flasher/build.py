@@ -2,7 +2,7 @@
 
     python web-flasher/build.py [output-folder]        default: _site
 
-The page (index.html, icon.png) comes from this folder. The firmware is not kept in git:
+The page (index.html, icon.png, board-dotglow-v1.webp) comes from this folder. The firmware is not kept in git:
   DotGlow (ESP32, ESP32-S3)  the full images of this repository's latest GitHub release
   ESP8266 Matrix Clock       the entry in the firmware catalog the phone app uses
 Every file is checked (size and checksum) and put next to the ESP Web Tools manifests: the browser
@@ -50,7 +50,7 @@ def main():
     out = Path(sys.argv[1] if len(sys.argv) > 1 else '_site')
     fw = out / 'fw'
     fw.mkdir(parents=True, exist_ok=True)
-    for name in ('index.html', 'icon.png'):
+    for name in ('index.html', 'icon.png', 'board-dotglow-v1.webp'):
         shutil.copyfile(HERE / name, out / name)
 
     release = json.loads(get(RELEASE, os.environ.get('GITHUB_TOKEN')))
