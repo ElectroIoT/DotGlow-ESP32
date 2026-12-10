@@ -1,5 +1,8 @@
 # DotGlow case "Lean" (3D print)
 
+> ⚠️ **Experimental.** These cases are made but **not perfect yet**. Expect to adjust sizes, and check every part
+> against your own board, display, speaker and switch before printing a whole case. Print the small test pieces first.
+
 **With a speaker (DotGlow V1 board):** three more designs, in pine or all printed, are in
 [speaker-case](speaker-case/README.md).
 

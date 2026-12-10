@@ -104,7 +104,10 @@ All pictures are generated from the firmware's own fonts and frame logic (`tools
 | *Optional:* LDR + 10 kΩ resistor | Automatic brightness |
 | *Optional:* push button | [Stopwatch](#stopwatch) without the phone |
 | *Optional:* MAX98357A I2S amplifier + 8 Ω speaker | [Alarm, timer and stopwatch sounds](#alarms-timer-and-sounds) (on the DotGlow V1 board already) |
-| *Optional:* 3D-printed case | [hardware/enclosure](hardware/enclosure): leaning desk case, smoked acrylic front, DC jack; STLs for ESP32-S3, ESP32 DevKit, NodeMCU, D1 mini |
+| *Optional:* 3D-printed case (**experimental**) | [hardware/enclosure](hardware/enclosure): leaning desk case, smoked acrylic front, DC jack; STLs for ESP32-S3, ESP32 DevKit, NodeMCU, D1 mini |
+
+> ⚠️ **The cases are experimental.** They are not perfect yet: sizes may need adjusting and some parts have not been
+> printed and fitted. Print the small test pieces first and check them against your own parts before printing a whole case.
 
 <p align="center"><a href="hardware/enclosure"><img src="hardware/enclosure/images/case-front.png" alt="DotGlow 3D-printed case" width="560"></a></p>
 
@@ -303,8 +306,8 @@ KiCad / EasyEDA files are in [`hardware/pcb/`](hardware/pcb/README.md). Untested
 | 5 | Firmware updates over Bluetooth | ✅ 1.2 MB in 26 s |
 | 6 | Flash a new board from the phone over USB-OTG (ESP32, ESP32-S3, ESP8266) | ✅ tested on an ESP32-S3 |
 | 6b | Stopwatch with an optional button | ✅ |
-| 6e | Speaker: alarms, countdown timer, stopwatch sounds | 🟡 released in firmware 0.4.1; the app screens come with app 1.1.0 |
-| 6c | 3D-printed case (OpenSCAD, parametric) | 🟡 designed, test print pending |
+| 6e | Speaker: alarms, countdown timer, stopwatch sounds | ✅ tested on the DotGlow V1 board, everything works (firmware 0.4.x, app 1.1.x) |
+| 6c | 3D-printed case (OpenSCAD, parametric) | ⚠️ **experimental**: made, but not perfect yet; expect to adjust it |
 | 6d | Temperature + humidity from a DHT22 (shown on the display and in the app); the case has a pocket for it | ⬜ planned |
 | 7 | Public release | ✅ app live on Google Play, firmware repo public |
 

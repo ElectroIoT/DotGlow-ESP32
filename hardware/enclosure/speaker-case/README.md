@@ -15,8 +15,10 @@ top, a light sensor on the front, and a DHT11 and a DC jack at the back.
 | Print files, acrylic front | [stl/1-pine-acrylic](stl/1-pine-acrylic) | [stl/2-printed-acrylic](stl/2-printed-acrylic) | [stl/3-slim-acrylic](stl/3-slim-acrylic) |
 | Switch hole in the top, 13 mm | 38 mm from the right end, 32 mm from the front | in the frame | in the frame |
 
-**Status:** checked on the computer (no parts collide, display and board slide in). **Nothing has been printed or
-fitted yet**, and the speaker, switch and sensor sizes are assumed (see "Measure before printing").
+> ⚠️ **Experimental: not perfect yet.** The three designs are checked on the computer (no parts collide, display and
+> board slide in), but only first test prints of the front exist (white filament blurred the digits, so there is now an
+> acrylic version). The rest has **not been printed and fitted**, and the speaker, switch and sensor sizes are assumed
+> (see "Measure before printing"). Print the clearance gauge first, expect to adjust, and tell us what you find.
 
 ## How the easy mount works
 
