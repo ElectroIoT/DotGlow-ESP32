@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.3 (2026-12-10)
+- Update test release: no change in what the clock does. It lets you check that a clock on 0.4.2 finds and installs
+  the update by itself, and that the app shows the new version.
+
 ## 0.4.2 (2026-12-09)
 - Stopwatch goes back to the clock by itself after it stops: 30 seconds by default (was 30 minutes, fixed). The new
   setting `swExit` (10 s, 30 s, 1 min, 5 min, 30 min, never) is in the app under Stopwatch.
