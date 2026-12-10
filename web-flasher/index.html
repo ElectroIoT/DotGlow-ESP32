@@ -46,6 +46,14 @@
     details ul { margin:8px 0 2px; padding-left:20px; }
     code { background:var(--panel2); padding:1px 6px; border-radius:6px; font-size:.92em; }
     footer { margin-top:30px; color:var(--muted); font-size:14px; }
+    .top { flex-wrap:wrap; }
+    .top .brand { margin-left:auto; display:block; }
+    .top .brand img { width:auto; height:34px; border-radius:0; box-shadow:none; display:block; }
+    .logos { display:flex; flex-wrap:wrap; gap:12px; margin:14px 0 10px; }
+    .logos a { display:flex; align-items:center; gap:6px; height:68px; padding:0 18px; background:#f4f5f8; border-radius:12px; text-decoration:none; color:#555; }
+    .logos img { width:auto; display:block; }
+    .logos sup { font-size:12px; line-height:1; align-self:flex-start; margin-top:14px; }
+    .tm { font-size:13px; color:var(--muted); }
   </style>
 </head>
 <body>
@@ -53,6 +61,7 @@
   <div class="top">
     <img src="icon.png" alt="DotGlow" width="56" height="56" />
     <h1>DotGlow Web Flasher</h1>
+    <a class="brand" href="https://electroiot.in" title="ElectroIoT.in"><img src="img/electroiot-in.webp" alt="ElectroIoT.in" /></a>
   </div>
   <p class="lead">Install DotGlow on your board straight from the browser. Nothing to download or install.</p>
 
@@ -100,6 +109,20 @@
         Tick <em>Erase device</em> only for a board that behaves strangely.</div></li>
       <li><div>Open the <strong>DotGlow app</strong>, set up the clock's WiFi and enjoy. A new install shows a 6-digit pairing PIN on the display.</div></li>
     </ol>
+  </div>
+
+  <div class="card">
+    <h2>The DotGlow V1 board</h2>
+    <div class="muted">Open hardware by ElectroIoT: designed in EasyEDA<sup>™</sup>, shared on OSHWLab<sup>™</sup> and made with
+      JLCPCB<sup>™</sup>. The files are in the <a href="https://github.com/ElectroIoT/DotGlow-ESP32/tree/main/hardware/pcb">GitHub repository</a>.</div>
+    <div class="logos">
+      <a href="https://easyeda.com" title="EasyEDA" rel="noopener"><img src="img/easyeda.webp" alt="EasyEDA" style="height:34px" /><sup>™</sup></a>
+      <a href="https://oshwlab.com" title="OSHWLab" rel="noopener"><img src="img/oshwlab.webp" alt="OSHWLab" style="height:48px" /><sup>™</sup></a>
+      <a href="https://jlcpcb.com" title="JLCPCB" rel="noopener"><img src="img/jlcpcb.webp" alt="JLCPCB" style="height:34px" /><sup>™</sup></a>
+    </div>
+    <div class="tm">EasyEDA™, OSHWLab™ and JLCPCB™ are trademarks of their respective owners. Their names and logos are used here only to
+      say which tools and services were used for this board. This does not mean that they sponsor or endorse DotGlow.
+      The DotGlow name and the ElectroIoT name and logo belong to ElectroIoT.</div>
   </div>
 
   <h2 style="margin-top:26px">Problems?</h2>
