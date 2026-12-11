@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.6 (2026-12-11)
+- Update check and install: more tries (5 and 4). When it still fails, the message adds what the network says (name
+  found or not, plain TCP connection ok or failed, WiFi strength), to find out why it sometimes fails.
+
 ## 0.4.5 (2026-12-11)
 - Fix: "Could not reach GitHub (connection refused)" when checking for updates. The check now reads the newest version
   from one short connection to github.com (it used to need two more connections for version.txt), and tries up to

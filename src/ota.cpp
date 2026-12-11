@@ -32,6 +32,23 @@ static String whyFailed(WiFiClientSecure& client) {
     return s;
 }
 
+// What the network says, for the error message: does the name resolve, does a plain TCP connection to it work, how
+// strong is the WiFi. Tells a DNS or routing problem apart from a TLS one.
+static String netProbe(const char* host) {
+    IPAddress ip;
+    uint32_t t = millis();
+    const bool resolved = WiFi.hostByName(host, ip) == 1;
+    String s = String(host) + " " + (resolved ? ip.toString() : String("not found")) + " (" + String(millis() - t) + " ms)";
+    if (resolved) {
+        WiFiClient tcp;
+        t = millis();
+        const bool ok = tcp.connect(ip, 443, 4000);
+        s += String(", TCP ") + (ok ? "ok" : "failed") + " (" + String(millis() - t) + " ms)";
+        tcp.stop();
+    }
+    return s + ", WiFi " + String(WiFi.RSSI()) + " dBm";
+}
+
 static bool ready() {
     if (WiFi.status() != WL_CONNECTED) {
         ota.message = "No WiFi";
@@ -142,17 +159,20 @@ bool otaCheck() {
     ota.checkedAt = millis() | 1;
     if (!ready()) return false;
 
-    // A connection that fails for lack of memory often works a moment later: try up to three times.
+    // A connection that fails often works a moment later: try up to five times, for at most about 25 seconds.
     String v;
     bool transient = false;
-    for (int attempt = 1; attempt <= 3; attempt++) {
+    const uint32_t started = millis();
+    for (int attempt = 1; attempt <= 5; attempt++) {
         v = fetchVersion(transient);
         if (v.length() || !transient) break;
         Serial.printf("OTA: check %d failed: %s\n", attempt, ota.message.c_str());
-        if (attempt < 3) serviceWait(1500UL * attempt);
+        if (attempt == 5 || millis() - started > 25000) break;
+        serviceWait(1500UL * attempt);
     }
     if (!v.length()) {
         ota.retry = transient;
+        if (transient) ota.message += " | " + netProbe("github.com");
         Serial.println("OTA: " + ota.message);
         return false;
     }
@@ -190,7 +210,7 @@ void otaInstall() {
 
     // A connection that fails (typically for lack of memory) is tried again; a failed download is not.
     String why;
-    for (int attempt = 1; attempt <= 3; attempt++) {
+    for (int attempt = 1; attempt <= 4; attempt++) {
         WiFiClientSecure client;
         secure(client);
         t_httpUpdate_return r = httpUpdate.update(client, String(URL_BASE) + FIRMWARE_ASSET);
@@ -200,7 +220,7 @@ void otaInstall() {
             restart();
         }
         why = whyFailed(client);
-        if (httpUpdate.getLastError() >= 0 || attempt == 3) break;
+        if (httpUpdate.getLastError() >= 0 || attempt == 4) break;
         Serial.printf("OTA: install try %d failed: %s\n", attempt, httpUpdate.getLastErrorString().c_str());
         serviceWait(2000);
     }
