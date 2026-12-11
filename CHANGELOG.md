@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.7 (2026-12-11)
+- Update check: while it retries after a failed try it now shows "Checking GitHub (try n)" instead of the old error.
+  If a check needed retries but worked, the result tells how many tries and what the network said on the first failure.
+
 ## 0.4.6 (2026-12-11)
 - Update check and install: more tries (5 and 4). When it still fails, the message adds what the network says (name
   found or not, plain TCP connection ok or failed, WiFi strength), to find out why it sometimes fails.

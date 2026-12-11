@@ -160,19 +160,24 @@ bool otaCheck() {
     if (!ready()) return false;
 
     // A connection that fails often works a moment later: try up to five times, for at most about 25 seconds.
-    String v;
+    String v, firstProbe, lastFailure;
     bool transient = false;
+    int attempt = 1;
     const uint32_t started = millis();
-    for (int attempt = 1; attempt <= 5; attempt++) {
+    for (; attempt <= 5; attempt++) {
         v = fetchVersion(transient);
         if (v.length() || !transient) break;
-        Serial.printf("OTA: check %d failed: %s\n", attempt, ota.message.c_str());
+        lastFailure = ota.message;
+        Serial.printf("OTA: check %d failed: %s\n", attempt, lastFailure.c_str());
+        if (attempt == 1) firstProbe = netProbe("github.com");   // which layer failed, kept even if a retry works
+        ota.message = "Checking GitHub (try " + String(attempt + 1) + ")";   // hide the stale error while retrying
         if (attempt == 5 || millis() - started > 25000) break;
         serviceWait(1500UL * attempt);
     }
     if (!v.length()) {
         ota.retry = transient;
-        if (transient) ota.message += " | " + netProbe("github.com");
+        ota.message = lastFailure.length() ? lastFailure : ota.message;
+        if (transient) ota.message += " | " + firstProbe;
         Serial.println("OTA: " + ota.message);
         return false;
     }
@@ -184,6 +189,10 @@ bool otaCheck() {
     ota.retry = false;
     bool newer = otaNewer(v);
     ota.message = newer ? "Version " + v + " is available" : String("Up to date");
+    if (firstProbe.length()) {
+        ota.message += " (took " + String(attempt) + " tries; first failure: " + firstProbe + ")";
+        Serial.println("OTA: " + ota.message);
+    }
     Serial.printf("Update check: latest %s, running %s\n", v.c_str(), FW_VERSION);
     return newer;
 }
