@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.4.4 (2026-12-11)
 - A failed update check now says why (certificate, memory...) and how much memory was free, instead of only
   "connection refused".
+- Also an update test release: nothing else changes on the clock.
 
 ## 0.4.3 (2026-12-10)
 - Update test release: no change in what the clock does. It lets you check that a clock on 0.4.2 finds and installs
