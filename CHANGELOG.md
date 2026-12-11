@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.5 (2026-12-11)
+- Fix: "Could not reach GitHub (connection refused)" when checking for updates. The check now reads the newest version
+  from one short connection to github.com (it used to need two more connections for version.txt), and tries up to
+  three times; installing also tries up to three times.
+
 ## 0.4.4 (2026-12-11)
 - A failed update check now says why (certificate, memory...) and how much memory was free, instead of only
   "connection refused".

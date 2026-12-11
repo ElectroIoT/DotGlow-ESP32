@@ -63,10 +63,34 @@ bool otaNewer(const String& v) {
     return false;
 }
 
-bool otaCheck() {
-    ota.checkedAt = millis() | 1;
-    if (!ready()) return false;
+// The newest release version, read from where github.com/<repo>/releases/latest redirects to
+// (".../releases/tag/v0.4.4"): one short secure connection to github.com and nothing downloaded. The old way, fetching
+// version.txt, needs two more handshakes (the download is redirected to a second host with a bigger certificate
+// chain), and on a busy clock a handshake sometimes fails for lack of memory ("connection refused").
+// Returns "" when it did not work; `code` is then the HTTP code or error.
+static String versionFromRedirect(int& code, WiFiClientSecure& client) {
+    HTTPClient http;
+    http.setFollowRedirects(HTTPC_DISABLE_FOLLOW_REDIRECTS);
+    http.setTimeout(15000);
+    if (!http.begin(client, String("https://github.com/") + GITHUB_REPO + "/releases/latest")) {
+        code = HTTPC_ERROR_CONNECTION_REFUSED;
+        return "";
+    }
+    const char* keys[] = {"Location"};
+    http.collectHeaders(keys, 1);
+    code = http.GET();
+    String location = http.header("Location");
+    http.end();
+    const int at = location.indexOf("/releases/tag/");
+    if (code < 300 || code > 399 || at < 0) return "";
+    String v = location.substring(at + 14);
+    v.trim();
+    if (v.startsWith("v") || v.startsWith("V")) v.remove(0, 1);
+    return v;
+}
 
+// The older way: download version.txt of the latest release. Used when the redirect gives no tag (no release yet...).
+static String versionFromAsset(bool& transient) {
     WiFiClientSecure client;
     secure(client);
     HTTPClient http;
@@ -74,8 +98,8 @@ bool otaCheck() {
     http.setTimeout(15000);
     if (!http.begin(client, String(URL_BASE) + "version.txt")) {
         ota.message = "Could not reach GitHub";
-        ota.retry = true;
-        return false;
+        transient = true;
+        return "";
     }
     int code = http.GET();
     if (code != HTTP_CODE_OK) {
@@ -83,18 +107,57 @@ bool otaCheck() {
             ota.message = "No release published yet";
         } else {
             ota.message = "Could not reach GitHub (" + HTTPClient::errorToString(code) + "): " + whyFailed(client);
-            ota.retry = true;
+            transient = true;
         }
         http.end();
-        Serial.println("OTA: " + ota.message);
-        return false;
+        return "";
     }
     String v = http.getString();
     http.end();
     v.trim();
     if (v.startsWith("v") || v.startsWith("V")) v.remove(0, 1);
-    if (!v.length() || v.length() > 16) {
-        ota.message = "Bad version.txt in release";
+    return v;
+}
+
+// One attempt. Sets ota.message when it fails; `transient` says that trying again may help.
+static String fetchVersion(bool& transient) {
+    transient = false;
+    int code = 0;
+    {
+        WiFiClientSecure client;
+        secure(client);
+        String v = versionFromRedirect(code, client);
+        if (v.length()) return v;
+        if (code < 0 || code >= 500) {   // no real answer: connection or server trouble
+            ota.message = "Could not reach GitHub (" + (code < 0 ? HTTPClient::errorToString(code) : "HTTP " + String(code)) +
+                          "): " + whyFailed(client);
+            transient = true;
+            return "";
+        }
+    }
+    return versionFromAsset(transient);   // GitHub answered, but without a release tag
+}
+
+bool otaCheck() {
+    ota.checkedAt = millis() | 1;
+    if (!ready()) return false;
+
+    // A connection that fails for lack of memory often works a moment later: try up to three times.
+    String v;
+    bool transient = false;
+    for (int attempt = 1; attempt <= 3; attempt++) {
+        v = fetchVersion(transient);
+        if (v.length() || !transient) break;
+        Serial.printf("OTA: check %d failed: %s\n", attempt, ota.message.c_str());
+        if (attempt < 3) serviceWait(1500UL * attempt);
+    }
+    if (!v.length()) {
+        ota.retry = transient;
+        Serial.println("OTA: " + ota.message);
+        return false;
+    }
+    if (v.length() > 16) {
+        ota.message = "Bad version in release";
         return false;
     }
     ota.latest = v;
@@ -112,8 +175,6 @@ void otaInstall() {
     drawText(1, "Update");
     fbShow();
 
-    WiFiClientSecure client;
-    secure(client);
     httpUpdate.setFollowRedirects(HTTPC_FORCE_FOLLOW_REDIRECTS);
     httpUpdate.rebootOnUpdate(false);
     httpUpdate.setLedPin(-1);
@@ -127,13 +188,23 @@ void otaInstall() {
         fbShow();
     });
 
-    t_httpUpdate_return r = httpUpdate.update(client, String(URL_BASE) + FIRMWARE_ASSET);
-    if (r == HTTP_UPDATE_OK) {
-        Serial.println(F("Update OK, restarting"));
-        scrollText("Updated!");
-        restart();
+    // A connection that fails (typically for lack of memory) is tried again; a failed download is not.
+    String why;
+    for (int attempt = 1; attempt <= 3; attempt++) {
+        WiFiClientSecure client;
+        secure(client);
+        t_httpUpdate_return r = httpUpdate.update(client, String(URL_BASE) + FIRMWARE_ASSET);
+        if (r == HTTP_UPDATE_OK) {
+            Serial.println(F("Update OK, restarting"));
+            scrollText("Updated!");
+            restart();
+        }
+        why = whyFailed(client);
+        if (httpUpdate.getLastError() >= 0 || attempt == 3) break;
+        Serial.printf("OTA: install try %d failed: %s\n", attempt, httpUpdate.getLastErrorString().c_str());
+        serviceWait(2000);
     }
-    ota.message = "Update failed: " + httpUpdate.getLastErrorString() + " (" + whyFailed(client) + ")";
+    ota.message = "Update failed: " + httpUpdate.getLastErrorString() + " (" + why + ")";
     ota.retry = true;
     Serial.println(ota.message);
     scrollText("Update failed");
