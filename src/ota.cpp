@@ -21,6 +21,17 @@ static void secure(WiFiClientSecure& client) {
     client.setTimeout(15);   // seconds
 }
 
+// Why a connection failed, in words: the TLS library's reason (certificate, memory...) and the free memory.
+// "connection refused" alone says little: HTTPClient reports every failed TLS handshake that way.
+static String whyFailed(WiFiClientSecure& client) {
+    char reason[96] = "";
+    const int err = client.lastError(reason, sizeof(reason));
+    String s;
+    if (err) s = String(reason) + " [" + String(err) + "]; ";
+    s += "free memory " + String(ESP.getFreeHeap() / 1024) + " KB, largest block " + String(ESP.getMaxAllocHeap() / 1024) + " KB";
+    return s;
+}
+
 static bool ready() {
     if (WiFi.status() != WL_CONNECTED) {
         ota.message = "No WiFi";
@@ -71,7 +82,7 @@ bool otaCheck() {
         if (code == HTTP_CODE_NOT_FOUND) {
             ota.message = "No release published yet";
         } else {
-            ota.message = "Could not reach GitHub (" + HTTPClient::errorToString(code) + ")";
+            ota.message = "Could not reach GitHub (" + HTTPClient::errorToString(code) + "): " + whyFailed(client);
             ota.retry = true;
         }
         http.end();
@@ -122,7 +133,7 @@ void otaInstall() {
         scrollText("Updated!");
         restart();
     }
-    ota.message = "Update failed: " + httpUpdate.getLastErrorString();
+    ota.message = "Update failed: " + httpUpdate.getLastErrorString() + " (" + whyFailed(client) + ")";
     ota.retry = true;
     Serial.println(ota.message);
     scrollText("Update failed");
