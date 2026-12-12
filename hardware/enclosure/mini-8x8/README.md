@@ -1,9 +1,9 @@
-# DotGlow 32x8 green case with a built-in 30 degree stand
+# DotGlow 32x8 green case with built-in feet (9.5 degree lean)
 
 ![front](renders/front.png)
 
 For the **MAX7219-1588 four-in-one module** (four 1.5 inch matrices, 32 x 8) with a D1 mini inside.
-170 x 63 x 54 mm, rounded corners, acrylic front, screwed back cover.
+170 x 52 mm face on two 11 mm feet, rounded top corners, acrylic front, screwed back cover.
 
 > **Not printed yet, and the module size is assumed** (152 x 38.5 x 15 mm). Measure yours first, change
 > `MOD_L`, `MOD_H`, `MOD_T` at the top of `case.scad`, and print `stl/fit.stl` before the whole case.

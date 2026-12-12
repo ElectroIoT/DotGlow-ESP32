@@ -1,4 +1,4 @@
-// DotGlow 32x8 green case: MAX7219-1588 four-in-one module (1.5 inch matrices), built-in 30 degree stand.
+// DotGlow 32x8 green case: MAX7219-1588 four-in-one module (1.5 inch matrices), two built-in feet, 9.5 degree lean.
 // part = "body" | "cover" | "acrylic" | "fit" | "view"
 part = "view";
 
@@ -9,16 +9,17 @@ MOD_T = 15;     // total thickness: matrix + board + parts on the back
 D1_L = 34.2; D1_W = 25.6;   // D1 mini
 
 /* [case] */
-CLR = 0.4; WALL = 2.4; R = 7; DEPTH = 32; TILT = 30;
+CLR = 0.4; WALL = 2.4; R = 7; DEPTH = 32; TILT = 9.5;
 W = MOD_L + 18; H = 52;          // face size
 ACR_T = 2; ACR_IN = 3;           // acrylic thickness and inset from the case edge
 LIP = 1.2; COVER_T = 2;
 SCREW_IN = 3.8; PILOT = 1.7; CLEAR = 2.4;
 FRONT = ACR_T + LIP;
 $fn = 60;
+FOOT = 11;      // foot height under the front edge (it gets lower towards the back by the lean)
+FOOT_W = 14.6; FILLET = 5;
 
 c = cos(TILT); s = sin(TILT);
-Ey = DEPTH * c; Ez = -DEPTH * s; BASE = Ez - 2;   // table level
 
 module rrect(w, h, r) { offset(r = r) square([w - 2 * r, h - 2 * r], center = true); }
 // a rounded rectangle in the x-z plane, extruded from y0 to y1
@@ -27,13 +28,18 @@ module corners() { for (x = [-1, 1], z = [-1, 1]) translate([x * (W / 2 - SCREW_
 module along_y(d, y0, y1) { translate([0, y0, 0]) rotate([-90, 0, 0]) cylinder(d = d, h = y1 - y0); }
 module tilted() { rotate([-TILT, 0, 0]) children(); }
 
-module stand() {   // wedge from the underside of the box down to the table
-    hull() {
-        tilted() intersection() {
-            plate(W, H, R, 0, DEPTH);
-            translate([-W, 0, 0]) cube([2 * W, DEPTH, WALL]);
+// two feet at the ends, as part of the case: flush with the sides, open between them for the cable
+module feet() {
+    back = FOOT - DEPTH * s / c;
+    for (m = [0, 1]) mirror([m, 0, 0]) {
+        // wedge under the corner, also filling the rounded bottom corner of the box
+        translate([W / 2 - FOOT_W, 0, 0]) rotate([90, 0, 90]) linear_extrude(FOOT_W)
+            polygon([[0, -FOOT], [DEPTH, -back], [DEPTH, R], [0, R]]);
+        // rounded inside corner
+        difference() {
+            translate([W / 2 - FOOT_W - FILLET, 0, -min(FILLET, back)]) cube([FILLET + 0.1, DEPTH, min(FILLET, back) + 0.1]);
+            translate([W / 2 - FOOT_W - FILLET, -1, -min(FILLET, back)]) rotate([-90, 0, 0]) cylinder(r = min(FILLET, back), h = DEPTH + 2);
         }
-        translate([0, (2 + Ey + 8) / 2, BASE]) linear_extrude(0.6) rrect(W - 8, Ey + 8 - 2, 4);
     }
 }
 
@@ -53,8 +59,8 @@ module usb_slot() { translate([-W / 2 - 1, DEPTH - COVER_T - 8.5, H / 2 - 6.5]) 
 module body() {
     difference() {
         union() {
-            stand();
             tilted() plate(W, H, R, 0, DEPTH);
+            tilted() feet();
         }
         tilted() {
             cavity();
