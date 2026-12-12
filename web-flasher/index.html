@@ -99,6 +99,15 @@
   </div>
 
   <div class="card">
+    <h2>Android app and latest firmware</h2>
+    <div class="muted">Set up and control the clock from your phone over Bluetooth. No account, no cloud.</div>
+    <div class="row">
+      <a class="btn" style="text-decoration:none" href="https://play.google.com/store/apps/details?id=com.electroiot.dotglow">Get the DotGlow app on Google Play</a>
+      <a href="https://github.com/ElectroIoT/DotGlow-ESP32/releases/latest">Latest firmware release <span id="v-latest"></span></a>
+    </div>
+  </div>
+
+  <div class="card">
     <h2>How it works</h2>
     <ol class="steps">
       <li><div><strong>Plug the board into the computer</strong> with a USB <em>data</em> cable (some cables only charge).
@@ -123,6 +132,17 @@
     <div class="tm">EasyEDA™, OSHWLab™ and JLCPCB™ are trademarks of their respective owners. Their names and logos are used here only to
       say which tools and services were used for this board. This does not mean that they sponsor or endorse DotGlow.
       The DotGlow name and the ElectroIoT name and logo belong to ElectroIoT.</div>
+  </div>
+
+  <div class="card">
+    <h2>Find us</h2>
+    <div class="row">
+      <a href="https://electroiot.in">ElectroIoT.in</a>
+      <a href="https://manoranjan.dev">manoranjan.dev</a>
+      <a href="https://oshwlab.com">OSHWLab</a>
+      <a href="https://github.com/ElectroIoT/DotGlow-ESP32">GitHub</a>
+      <a href="https://www.youtube.com/shorts/DH94otuCLPg">PCB video</a>
+    </div>
   </div>
 
   <h2 style="margin-top:26px">Problems?</h2>
@@ -158,7 +178,8 @@
 <script>
   if (!('serial' in navigator)) document.getElementById('nosupport').classList.add('show');
   for (const [id, file] of [['v-dotglow', 'manifest-dotglow.json'], ['v-esp8266', 'manifest-esp8266.json']]) {
-    fetch(file).then(r => r.json()).then(m => { document.getElementById(id).textContent = 'Latest version ' + m.version + '.'; }).catch(() => {});
+    fetch(file).then(r => r.json()).then(m => { document.getElementById(id).textContent = 'Latest version ' + m.version + '.';
+      if (id === 'v-dotglow') document.getElementById('v-latest').textContent = '(v' + m.version + ')'; }).catch(() => {});
   }
 </script>
 </body>

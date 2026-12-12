@@ -5,7 +5,13 @@
 A two-layer carrier that stacks on the back of a common **MAX7219 4-in-1 (FC-16, 8 x 32) LED matrix module**
 (128 x 31.1 x 15 mm measured, M3 holes). It replaces the dev board and the jumper wires.
 
-> **Status: V1 routed and DRC clean in EasyEDA, never built or tested.** Check "Check before you order" first.
+> **Status: V1 is built and tested**: it runs the DotGlow firmware, with the speaker, alarms, timer and stopwatch sounds.
+>
+> **Two fit issues on V1:** the mounting holes are 22.5 mm apart in height (the display module has 20 mm), and the 5-pin
+> display header is about 1 mm off to the side.
+>
+> **Rev2** fixes both (holes 20 mm, header centred, 470 uF capacitors instead of 100 uF). It is updated in the EasyEDA
+> project and has not been built yet. **The files in this folder are V1.** Read "Check before you order" first.
 
 ## The final board (EasyEDA)
 

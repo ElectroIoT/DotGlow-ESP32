@@ -265,7 +265,8 @@ Alarms need the time, so the clock must have reached WiFi once since it was powe
 
 A custom 128 x 31.1 mm PCB that stacks on the back of the 4-in-1 MAX7219 module: ESP32-S3, USB-C, I2S speaker amplifier,
 stopwatch / LDR / DHT22 connectors, and an I2C port for a clock chip. Schematic, Gerbers, BOM, 3D renders and the
-KiCad / EasyEDA files are in [`hardware/pcb/`](hardware/pcb/README.md). Untested V1. ▶ [Watch the PCB Short](https://www.youtube.com/shorts/DH94otuCLPg).
+KiCad / EasyEDA files are in [`hardware/pcb/`](hardware/pcb/README.md). **V1 is built and tested** (it has two small fit issues,
+fixed in Rev2 in EasyEDA). ▶ [Watch the PCB Short](https://www.youtube.com/shorts/DH94otuCLPg).
 
 
 ## Troubleshooting
