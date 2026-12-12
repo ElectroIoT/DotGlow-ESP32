@@ -17,6 +17,8 @@
 
 ▶ **Watch the 30-second demo:** [YouTube Short](https://www.youtube.com/watch?v=RAMwpgyiXoM)
 
+**▶ [Watch the build video](https://youtu.be/t2kReQhPZXg)** · [Project on OSHWLab](https://oshwlab.com/manoranjan2050/project_klsxnspp) · [Web flasher](https://electroiot.github.io/DotGlow-ESP32/)
+
 ## Get the app
 
 The DotGlow Android app is **live on Google Play**:
