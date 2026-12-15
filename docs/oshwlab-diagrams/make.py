@@ -1,20 +1,20 @@
 """Diagrams for the OSHWLab project page:  python make.py  ->  *.svg  (render to PNG with render.py)."""
 import os, html
 HERE = os.path.dirname(os.path.abspath(__file__))
-COL = {"mcu": ("#10353a", "#1f8fa6"), "io": ("#1c1f28", "#3a3f4b"), "pwr": ("#3a2a12", "#c98a2b"), "dsp": ("#2a1a1d", "#d4474f"),
-       "snd": ("#241d3a", "#8a6bd6"), "ext": ("#1b2a1d", "#3da85a"), "dec": ("#2a2f12", "#c9c92b")}
+COL = {"mcu": ("#0f4a52", "#22d3ee"), "io": ("#242836", "#7b8499"), "pwr": ("#5a3a0c", "#ffab2e"), "dsp": ("#4a1822", "#ff4d5e"),
+       "snd": ("#33265e", "#ae92ff"), "ext": ("#14472a", "#4ae883"), "dec": ("#4a4a10", "#f5f542")}
 
 
 class Fig:
     def __init__(s, w, h, title):
         s.o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" font-family="Segoe UI, Arial, sans-serif">',
                '<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#aeb4c0"/></marker></defs>',
-               f'<rect width="{w}" height="{h}" fill="#10131a"/>',
+               f'<defs><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="{w}" height="{h}" fill="#10131a"/>',
                f'<text x="{w/2}" y="40" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">{title}</text>']
 
     def box(s, x, y, w, h, title, lines=(), kind="io", r=14):
         f, st = COL[kind]
-        s.o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{f}" stroke="{st}" stroke-width="2"/>')
+        s.o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{f}" stroke="{st}" stroke-width="2.6" filter="url(#glow)"/>')
         ty = y + (26 if lines else h / 2 + 6)
         s.o.append(f'<text x="{x+w/2}" y="{ty}" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">{html.escape(title)}</text>')
         for i, l in enumerate(lines):
@@ -29,7 +29,7 @@ class Fig:
     def arrow(s, pts, label="", col="#aeb4c0", lx=None, ly=None, dash=False):
         d = "M" + "L".join(f"{x} {y}" for x, y in pts)
         da = ' stroke-dasharray="7 5"' if dash else ""
-        s.o.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="2.2" marker-end="url(#a)"{da}/>')
+        s.o.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="3" marker-end="url(#a)"{da}/>')
         if label:
             x, y = (lx, ly) if lx is not None else ((pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2 - 8)
             s.o.append(f'<text x="{x}" y="{y}" font-size="16" fill="#ffd23c" text-anchor="middle">{html.escape(label)}</text>')

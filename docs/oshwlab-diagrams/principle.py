@@ -5,7 +5,7 @@ import os, re, subprocess, hashlib
 import numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
 from kokoro_onnx import Kokoro
-import make                                   # redraws the four diagrams (make.Fig)
+import make, board_tour                     # redraws the four diagrams (make.Fig)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP = os.path.join(HERE, "_principle"); os.makedirs(TMP, exist_ok=True)
@@ -33,6 +33,7 @@ f.save("6-audio")
 
 SCENES = [
  ("photo", None, "DotGlow is a clock you build yourself and control from your phone. Here is how it works inside."),
+ ("board", None, "This is the real DotGlow board. Power comes in through the U S B C port. Two diodes let you use a five volt adapter as well. A small regulator makes three point three volts. The E S P 32 S 3 module at the right has WiFi and Bluetooth, and it runs everything. Display signals go through a 74 A H C T 125, which lifts them to five volts, and then to the display header. Sound goes to the M A X 9 8 3 5 7 A amplifier and out to the speaker connector. The reset and boot buttons and a status L E D sit along the top."),
  ("diagram", "1-block-diagram", "At the centre is an E S P 32 S 3 chip with WiFi and Bluetooth. Power comes in over U S B C. The chip talks to the display through a level shifter, sends sound to an audio amplifier, and reads buttons and sensors. The phone connects over Bluetooth, and the internet gives the exact time and new firmware."),
  ("diagram", "2-power-tree", "Five volts from the U S B C port, or from an adapter, joins into one rail through two diodes. The display and the amplifier run from that five volt rail. A small regulator makes three point three volts for the chip. A full bright display can draw about one amp, so use a good charger."),
  ("diagram", "5-level-shifter", "The display chip needs a high signal of at least three and a half volts when it runs on five volts. The ESP32 only gives three point three. So a 74 A H C T 125 buffer lifts the data, chip select and clock signals to a clean five volts before they reach the display."),
@@ -69,6 +70,15 @@ segs, spans, t = [], [], 0.0
 for i, (kind, name, say) in enumerate(SCENES):
     vp, vl = voice(say); dur = round((vl + 1.2) * 30) / 30
     frames = []                                                     # (png, seconds)
+    if kind == "board":
+        sents = re.split(r"(?<=\.)\s+", say); cs = np.cumsum([0] + [len(x) for x in sents])
+        bounds = {k + 1: 0.5 + vl * cs[k] / cs[-1] for k in range(len(sents))}
+        sil = os.path.join(TMP, f"board_{i}.mp4")
+        if not os.path.exists(sil): board_tour.render(sil, dur, bounds)
+        seg = os.path.join(TMP, f"seg{i}.mov")
+        ff(["-i", sil, "-i", vp, "-filter_complex", f"[0:v]fade=t=in:d=0.3,fade=t=out:st={dur-0.3:.2f}:d=0.3[v];[1:a]aresample=48000,adelay=500|500,volume=1.7,apad,atrim=0:{dur:.3f}[a]",
+            "-map", "[v]", "-map", "[a]", "-t", f"{dur:.3f}", "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "pcm_s16le", seg])
+        segs.append(seg); t += dur; print(i, "board", round(dur, 1), flush=True); continue
     if kind == "diagram":
         lines = open(os.path.join(HERE, name + ".svg"), encoding="utf-8").read().split("\n")
         m = re.search(r'width="(\d+)" height="(\d+)"', lines[0]); w, h = int(m[1]), int(m[2])
