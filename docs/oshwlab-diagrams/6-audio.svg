@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 520" width="1500" height="520" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#aeb4c0"/></marker></defs>
+<rect width="1500" height="520" fill="#10131a"/>
+<text x="750.0" y="40" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">Sound path</text>
+<rect x="60" y="190" width="300" height="140" rx="14" fill="#10353a" stroke="#1f8fa6" stroke-width="2"/>
+<text x="210.0" y="216" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">ESP32-S3</text>
+<text x="210.0" y="241" font-size="15.5" fill="#b7bcc8" text-anchor="middle">sounds = note lists</text>
+<text x="210.0" y="262" font-size="15.5" fill="#b7bcc8" text-anchor="middle">made in firmware</text>
+<rect x="600" y="190" width="300" height="140" rx="14" fill="#241d3a" stroke="#8a6bd6" stroke-width="2"/>
+<text x="750.0" y="216" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">MAX98357A</text>
+<text x="750.0" y="241" font-size="15.5" fill="#b7bcc8" text-anchor="middle">I2S class-D amplifier</text>
+<text x="750.0" y="262" font-size="15.5" fill="#b7bcc8" text-anchor="middle">powered from 5 V</text>
+<rect x="1140" y="190" width="300" height="140" rx="14" fill="#241d3a" stroke="#8a6bd6" stroke-width="2"/>
+<text x="1290.0" y="216" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">Speaker</text>
+<text x="1290.0" y="241" font-size="15.5" fill="#b7bcc8" text-anchor="middle">8 ohm</text>
+<path d="M360 235L600 235" fill="none" stroke="#aeb4c0" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="480.0" y="227.0" font-size="16" fill="#ffd23c" text-anchor="middle">I2S: BCLK, LRC, DIN</text>
+<path d="M900 260L1140 260" fill="none" stroke="#aeb4c0" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="1020.0" y="252.0" font-size="16" fill="#ffd23c" text-anchor="middle">bridge output</text>
+<path d="M210 330L210 420L750 420L750 330" fill="none" stroke="#9aa0ad" stroke-width="2.2" marker-end="url(#a)" stroke-dasharray="7 5"/>
+<text x="480" y="410" font-size="16" fill="#ffd23c" text-anchor="middle">GPIO15 = mute (SD pin)</text>
+</svg>

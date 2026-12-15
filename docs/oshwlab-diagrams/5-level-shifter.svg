@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 520" width="1500" height="520" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#aeb4c0"/></marker></defs>
+<rect width="1500" height="520" fill="#10131a"/>
+<text x="750.0" y="40" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">Why a level shifter?  (display signals)</text>
+<rect x="60" y="190" width="300" height="140" rx="14" fill="#10353a" stroke="#1f8fa6" stroke-width="2"/>
+<text x="210.0" y="216" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">ESP32-S3</text>
+<text x="210.0" y="241" font-size="15.5" fill="#b7bcc8" text-anchor="middle">outputs 3.3 V</text>
+<text x="210.0" y="262" font-size="15.5" fill="#b7bcc8" text-anchor="middle">DIN, CS, CLK</text>
+<rect x="600" y="190" width="300" height="140" rx="14" fill="#2a1a1d" stroke="#d4474f" stroke-width="2"/>
+<text x="750.0" y="216" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">74AHCT125</text>
+<text x="750.0" y="241" font-size="15.5" fill="#b7bcc8" text-anchor="middle">buffer, 5 V supply</text>
+<text x="750.0" y="262" font-size="15.5" fill="#b7bcc8" text-anchor="middle">output high = 5 V</text>
+<rect x="1140" y="190" width="300" height="140" rx="14" fill="#2a1a1d" stroke="#d4474f" stroke-width="2"/>
+<text x="1290.0" y="216" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">MAX7219 display</text>
+<text x="1290.0" y="241" font-size="15.5" fill="#b7bcc8" text-anchor="middle">on 5 V it needs a high</text>
+<text x="1290.0" y="262" font-size="15.5" fill="#b7bcc8" text-anchor="middle">of at least 3.5 V</text>
+<path d="M360 260L600 260" fill="none" stroke="#aeb4c0" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="480.0" y="252.0" font-size="16" fill="#ffd23c" text-anchor="middle">3.3 V high</text>
+<path d="M900 260L1140 260" fill="none" stroke="#aeb4c0" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="1020.0" y="252.0" font-size="16" fill="#ffd23c" text-anchor="middle">5 V high</text>
+<text x="750" y="440" font-size="16" fill="#9aa0ad" text-anchor="middle">3.3 V is too close to the 3.5 V limit. The buffer makes the signals clean and safe.</text>
+</svg>

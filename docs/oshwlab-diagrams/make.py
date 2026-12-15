@@ -16,15 +16,15 @@ class Fig:
         f, st = COL[kind]
         s.o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{f}" stroke="{st}" stroke-width="2"/>')
         ty = y + (26 if lines else h / 2 + 6)
-        s.o.append(f'<text x="{x+w/2}" y="{ty}" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">{html.escape(title)}</text>')
+        s.o.append(f'<text x="{x+w/2}" y="{ty}" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">{html.escape(title)}</text>')
         for i, l in enumerate(lines):
-            s.o.append(f'<text x="{x+w/2}" y="{ty+22+i*18}" font-size="13" fill="#b7bcc8" text-anchor="middle">{html.escape(l)}</text>')
+            s.o.append(f'<text x="{x+w/2}" y="{ty+25+i*21}" font-size="15.5" fill="#b7bcc8" text-anchor="middle">{html.escape(l)}</text>')
 
     def diamond(s, cx, cy, w, h, t):
         s.o.append(f'<path d="M{cx} {cy-h/2}L{cx+w/2} {cy}L{cx} {cy+h/2}L{cx-w/2} {cy}Z" fill="{COL["dec"][0]}" stroke="{COL["dec"][1]}" stroke-width="2"/>')
         parts = t.split("|")
         for i, l in enumerate(parts):
-            s.o.append(f'<text x="{cx}" y="{cy+4+i*16-(len(parts)-1)*8}" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">{html.escape(l)}</text>')
+            s.o.append(f'<text x="{cx}" y="{cy+4+i*16-(len(parts)-1)*8}" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">{html.escape(l)}</text>')
 
     def arrow(s, pts, label="", col="#aeb4c0", lx=None, ly=None, dash=False):
         d = "M" + "L".join(f"{x} {y}" for x, y in pts)
@@ -32,9 +32,9 @@ class Fig:
         s.o.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="2.2" marker-end="url(#a)"{da}/>')
         if label:
             x, y = (lx, ly) if lx is not None else ((pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2 - 8)
-            s.o.append(f'<text x="{x}" y="{y}" font-size="13" fill="#ffd23c" text-anchor="middle">{html.escape(label)}</text>')
+            s.o.append(f'<text x="{x}" y="{y}" font-size="16" fill="#ffd23c" text-anchor="middle">{html.escape(label)}</text>')
 
-    def text(s, x, y, t, size=14, col="#9aa0ad", a="middle"):
+    def text(s, x, y, t, size=17, col="#9aa0ad", a="middle"):
         s.o.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{col}" text-anchor="{a}">{html.escape(t)}</text>')
 
     def save(s, name):
@@ -85,7 +85,7 @@ f.box(80, 200, 240, 70, "Safe mode check", ["crash counter"], "dec")
 f.diamond(200, 330, 230, 90, "3 crashes?")
 f.box(380, 295, 270, 70, "SAFE MODE", ["WiFi + update only"], "pwr")
 f.box(80, 410, 240, 70, "Load settings", ["NVS"], "io")
-f.box(80, 520, 240, 70, "Start display, WiFi, web, BLE", kind="mcu")
+f.box(40, 520, 320, 70, "Start display, WiFi, web, BLE", kind="mcu")
 f.diamond(200, 650, 240, 90, "WiFi ok?")
 f.box(380, 615, 270, 70, "SETUP MODE", ["hotspot DotGlow-XXXX + web page"], "pwr")
 f.box(80, 740, 240, 70, "CLOCK MODE", ["NTP time, mDNS dotglow.local"], "mcu")
